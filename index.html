@@ -5,8 +5,8 @@
 <meta name="description" content="上海16区幼儿园、小学、初中和高中学校查询与官方招生来源索引。">
 <meta name="theme-color" content="#102c2e">
 <title>上海学校地图</title>
-<link rel="stylesheet" href="./style.css?v=20261211-admissions">
-<script type="module" src="./app.js?v=20261211-admissions"></script>
+<link rel="stylesheet" href="./style.css?v=20261211-seats">
+<script type="module" src="./app.js?v=20261211-seats"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳至内容</a>
@@ -28,6 +28,8 @@
           <label>学段<select id="stage"></select></label>
           <label>年份<select id="year"></select></label>
         </div>
+        <label class="seat-filter">政府购买学位（仅民办小学、初中）<select id="government-seats"></select></label>
+        <details class="seat-guide"><summary>什么是政府购买学位？</summary><p>政府替符合条件的学生承担部分或全部学费，最高按当年公办学校生均经费基本标准。学费超过标准的由家庭补差；学校仍是民办，录取不因此优先，住宿、餐费等另看学校公示。筛选只反映 2026 官方标注，不保证某个招生类别或个人适用。</p><a href="https://edu.sh.gov.cn/zcjd_2026nshsywjyjdxxzsrxzcjd/20260626/3bfdcd093f8f4bbfab302b5e24a7af7d.html" target="_blank" rel="noopener noreferrer">上海市教委政策原文 ↗</a></details>
         <fieldset id="ownership"><legend>办学性质</legend>
           <label><input type="radio" name="kind" value="all" checked> 全部</label>
           <label class="public"><input type="radio" name="kind" value="public"> 公办</label>
@@ -57,7 +59,7 @@
       </section>
     </div>
   </section>
-  <section id="coverage" class="sources"><h2>资料覆盖</h2><p>每格数字是已收录的学校条目，不是该区全部学校数。仅有官方入口时不计入学校数；空格不表示没有学校。</p><p id="coverage-summary" aria-live="polite"></p><p id="admissions-summary"></p><div id="coverage-table" class="table-scroll"></div><div id="coverage-detail" tabindex="-1"></div></section>
+  <section id="coverage" class="sources"><h2>资料覆盖</h2><p>每格数字是已收录的学校条目，不是该区全部学校数。仅有官方入口时不计入学校数；空格不表示没有学校。</p><p id="coverage-summary" aria-live="polite"></p><p id="admissions-summary"></p><p id="seat-summary"></p><div id="coverage-table" class="table-scroll"></div><div id="coverage-detail" tabindex="-1"></div></section>
   <section id="sources" class="sources"><h2>资料来源与口径</h2><p>招生计划人数与班级数按原文件单位展示，不互相推算。招生班级数及校况来自区级汇总，和实际录取人数不同。校友或个人资料不收录。官方文件未见的字段不作猜测。</p><h3>徐汇初中原文</h3><ul id="source-links"></ul><div id="other-sources"></div></section>
 </main>
 <footer class="frame">上海学校地图 · 上海16区 <span>资料完整度因区和学段而异。</span></footer>

@@ -1,0 +1,656 @@
+{
+ "xuhui/junior/上海市民办华育中学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/junior/上海市世外中学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/junior/上海市西南模范中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/junior/上海市西南位育中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/junior/上海民办位育中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/junior/上海民办南模中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/primary/上海市民办盛大花园小学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/primary/上海市世外小学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/primary/上海市徐汇区逸夫小学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "xuhui/primary/上海市徐汇区爱菊小学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/xhqywjy/20260512/de625291293f48fb9e9c77b9b6f53484.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海市民办平和学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海市民办尚德实验学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办协和双语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办惠立学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办更新学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办万科学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办宏文学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办沪港学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办东鼎外国语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海民办启能东方外国语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办正达外国语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东民办未来科技学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办筑桥实验小学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办常青藤小学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办康德学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海市民办中芯学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海市民办金苹果学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办向未来外国语小学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/primary/上海浦东新区民办正达外国语小学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海市民办平和学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海市民办尚德实验学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办协和双语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办惠立学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办更新学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办万科学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办宏文学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办沪港学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办东鼎外国语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海民办启能东方外国语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办正达外国语学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东民办未来科技学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海民办华曜浦东实验学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海民办光华中学": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办康德学校": [
+  {
+   "status": "no",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海市民办中芯学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海市民办金苹果学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办欣竹中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办恒洋外国语学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海民办浦东交中初级中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办远翔实验学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "pudong/junior/上海浦东新区民办进德外国语中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/pdxqywjy/20260427/ff29c67721fe4d8e91f4269050d39ae8.html",
+   "year": 2026,
+   "scope": "school"
+  }
+ ],
+ "minhang/primary/上海市燎原双语学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市燎原双语学校(小学)(统招-双语班)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市燎原双语学校(小学)(统招-融合班)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市燎原双语学校(小学)(本校教职工子女)*"
+  }
+ ],
+ "minhang/primary/上海博世凯外国语学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海博世凯外国语学校(小学)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海博世凯外国语学校(小学)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海博世凯外国语学校(小学)(举办者员工子女)*"
+  }
+ ],
+ "minhang/primary/上海市民办德英乐实验学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办德英乐实验学校(小学)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办德英乐实验学校(小学)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办德英乐实验学校(小学)(举办者员工子女)*"
+  }
+ ],
+ "minhang/primary/上海市七宝外国语小学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市七宝外国语小学(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市七宝外国语小学(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市七宝外国语小学(举办者员工子女)*"
+  }
+ ],
+ "minhang/junior/上海市民办万源城协和双语学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办万源城协和双语学校(初中)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办万源城协和双语学校(初中)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办万源城协和双语学校(初中)(举办者员工子女)*"
+  }
+ ],
+ "minhang/junior/上海市燎原双语学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市燎原双语学校(初中)(统招-双语班)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市燎原双语学校(初中)(统招-融合班)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市燎原双语学校(初中)(本校教职工子女)*"
+  }
+ ],
+ "minhang/junior/上海博世凯外国语学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海博世凯外国语学校(初中)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海博世凯外国语学校(初中)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海博世凯外国语学校(初中)(举办者员工子女)*"
+  }
+ ],
+ "minhang/junior/上海市民办德英乐实验学校": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办德英乐实验学校(初中)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办德英乐实验学校(初中)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办德英乐实验学校(初中)(举办者员工子女)*"
+  }
+ ],
+ "minhang/junior/上海市民办上宝中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办上宝中学(初中)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办上宝中学(初中)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办上宝中学(初中)(举办者员工子女)*"
+  }
+ ],
+ "minhang/junior/上海市民办文绮中学(初中部)": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办文绮中学(初中)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海市民办文绮中学(初中)(本校教职工子女)*"
+  }
+ ],
+ "minhang/junior/上海尚师初级中学": [
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海尚师初级中学(初中)(统招)"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海尚师初级中学(初中)(本校教职工子女)*"
+  },
+  {
+   "status": "yes",
+   "source": "https://www.shanghai.gov.cn/mhqywjy/20260414/bb194ba01d6148728eebf8ecdd5547fa.html",
+   "year": 2026,
+   "scope": "plan",
+   "label": "上海尚师初级中学(初中)(举办者员工子女)*"
+  }
+ ]
+}
