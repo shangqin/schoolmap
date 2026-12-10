@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="上海徐汇区初中学校与校区检索、官方招生计划和对口小学。2026 年历史资料。">
+<meta name="theme-color" content="#102c2e">
+<title>上海学校地图 · 徐汇初中</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">跳至内容</a>
+<header><div class="frame mast"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">⌖</span> 上海学校地图</a><a class="head-link" href="#sources">资料来源 ↗</a></div></header>
+<main id="content" class="frame">
+  <section class="intro">
+    <div><p class="eyebrow">上海市 / 徐汇区 / 初中</p><h1>徐汇初中招生地图</h1><p class="sub">按办学性质找学校，查校区、对口小学与分类招生计划。</p></div>
+    <div class="edition"><span class="status-dot" aria-hidden="true"></span> 2026 年资料 · 历史参考</div>
+  </section>
+  <aside class="notice">本页为公开资料索引，不是 2027 年招生政策，也不用于判断个人录取资格。最终以当年区教育局和学校公布为准。</aside>
+  <section class="workspace" aria-label="查找学校">
+    <div class="browser">
+      <div class="controls">
+        <label for="q">搜索学校、校区、地址或对口小学</label>
+        <input type="search" id="q" placeholder="例如：华育、园南、罗城路" autocomplete="off">
+        <div class="meta-controls">
+          <label>区域<select id="district"></select></label>
+          <label>学段<select id="stage"></select></label>
+          <label>年份<select id="year"></select></label>
+        </div>
+        <fieldset id="ownership"><legend>办学性质</legend>
+          <label><input type="radio" name="kind" value="all" checked> 全部</label>
+          <label class="public"><input type="radio" name="kind" value="public"> 公办</label>
+          <label class="private"><input type="radio" name="kind" value="private"> 民办</label>
+          <label class="special"><input type="radio" name="kind" value="special"> 特教</label>
+        </fieldset>
+      </div>
+      <p class="count" id="count" role="status"></p><div id="list" class="list"></div>
+    </div>
+    <div class="map-card">
+      <section class="map-panel" id="map-panel" aria-label="高德地图">
+        <div class="map-head"><h2>学校位置</h2><div class="legend"><span class="public">公办</span><span class="private">民办</span><span class="special">特教</span></div></div>
+        <div class="map-stage">
+          <div id="map" hidden></div>
+          <div class="map-message" id="map-message">
+            <span class="map-symbol" aria-hidden="true">◎</span><h3 id="map-title">高德地图尚未启用</h3>
+            <p id="map-help">学校资料和筛选仍然可用。打开学校详情，可跳转高德查询公开校址。</p>
+            <a target="_blank" rel="noopener noreferrer" class="outline" id="map-external" href="https://uri.amap.com/search?keyword=%E5%BE%90%E6%B1%87%E5%8C%BA%E5%88%9D%E4%B8%AD&city=310000&view=map&src=schoolmap">在高德查看徐汇初中 ↗</a>
+          </div>
+        </div>
+        <p class="map-status" id="map-status" aria-live="polite">学校地图点位不代表学区边界。</p>
+      </section>
+      <section id="details" class="details" aria-label="学校详情" tabindex="-1">
+        <h2>学校详情</h2><p>点选一所学校，查看不同校区和原始招生文件。</p>
+      </section>
+    </div>
+  </section>
+  <section id="sources" class="sources"><h2>资料来源与口径</h2><p>招生计划人数与班级数按原文件单位展示，不互相推算。招生班级数及校况来自区级汇总，和实际录取人数不同。校友或个人资料不收录。官方文件未见的字段不作猜测。</p><ul id="source-links"></ul></section>
+</main>
+<footer class="frame">学校地图 · 徐汇初中首版 <span>官方文件更新时间与网站核对日期分列。</span></footer>
+<noscript><p>请启用 JavaScript 使用筛选；亦可打开 <a href="https://www.xuhui.gov.cn/egov/info/cat/214">徐汇区初中招生官方目录</a>。</p></noscript>
+</body></html>
