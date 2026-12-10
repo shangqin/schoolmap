@@ -5,8 +5,8 @@
 <meta name="description" content="上海16区幼儿园、小学、初中和高中学校查询与官方招生来源索引。">
 <meta name="theme-color" content="#102c2e">
 <title>上海学校地图</title>
-<link rel="stylesheet" href="./style.css?v=20261210-citywide">
-<script type="module" src="./app.js?v=20261210-citywide"></script>
+<link rel="stylesheet" href="./style.css?v=20261211-admissions">
+<script type="module" src="./app.js?v=20261211-admissions"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳至内容</a>
@@ -20,8 +20,9 @@
   <section class="workspace" aria-label="查找学校">
     <div class="browser">
       <div class="controls">
-        <label for="q">搜索学校、校区、地址或对口小学</label>
-        <input type="search" id="q" placeholder="例如：华育、闵行、罗城路" autocomplete="off">
+        <label for="q">搜索学校、校区、地址或对口资料</label>
+        <input type="search" id="q" placeholder="例如：华育、长桥、盛大花园" aria-describedby="search-tip" autocomplete="off">
+        <label class="scope-mode"><input type="checkbox" id="scope-only"> 只查对口小区／居委／门牌</label><p id="search-tip" class="search-tip">对口搜索只查已录入的官方原文；查不到不代表不在范围。按小学对口或派位的初中不会推算到小区。</p>
         <div class="meta-controls">
           <label>区域<select id="district"></select></label>
           <label>学段<select id="stage"></select></label>
@@ -56,7 +57,7 @@
       </section>
     </div>
   </section>
-  <section id="coverage" class="sources"><h2>资料覆盖</h2><p>每格数字是已收录的学校条目，不是该区全部学校数。仅有官方入口时不计入学校数；空格不表示没有学校。</p><p id="coverage-summary" aria-live="polite"></p><div id="coverage-table" class="table-scroll"></div><div id="coverage-detail" tabindex="-1"></div></section>
+  <section id="coverage" class="sources"><h2>资料覆盖</h2><p>每格数字是已收录的学校条目，不是该区全部学校数。仅有官方入口时不计入学校数；空格不表示没有学校。</p><p id="coverage-summary" aria-live="polite"></p><p id="admissions-summary"></p><div id="coverage-table" class="table-scroll"></div><div id="coverage-detail" tabindex="-1"></div></section>
   <section id="sources" class="sources"><h2>资料来源与口径</h2><p>招生计划人数与班级数按原文件单位展示，不互相推算。招生班级数及校况来自区级汇总，和实际录取人数不同。校友或个人资料不收录。官方文件未见的字段不作猜测。</p><h3>徐汇初中原文</h3><ul id="source-links"></ul><div id="other-sources"></div></section>
 </main>
 <footer class="frame">上海学校地图 · 上海16区 <span>资料完整度因区和学段而异。</span></footer>

@@ -1,0 +1,7 @@
+[
+ {"stages":["primary","junior"],"ownership":"public","title":"公办义务教育通用政策","text":"义务教育不收学费、杂费。该规定不等于餐费等代办服务免费。此处是政策说明，不是该校收费公示。","source":"https://www.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202110/t20211029_575949.html","substitutes":true},
+ {"stages":["primary","junior","high"],"ownership":"private","title":"上海民办中小学收费管理","text":"区分学费、住宿费、服务性收费和代收费。同校不同班型或入学年份可能不同；义务教育购买学位按相应区和学校的当年公示核对。","source":"https://www.shanghai.gov.cn/nw12344/20240416/b7ed6909c6e548568ccbf01f1f8553f8.html"},
+ {"stages":["kindergarten"],"title":"上海学前一年保育教育费减免","text":"符合规定的幼儿园大班儿童适用：公办按规定免保育教育费，民办按当地公办标准相应减免。不要将大班减免套用于托班、小班、中班或伙食等费用。","source":"https://www.shanghai.gov.cn/gwk/search/content/7f60bcb1360a4856b6f56a8794e0c73e"},
+ {"stages":["kindergarten"],"ownership":"public","title":"上海公办幼儿园收费管理","text":"保育教育费与伙食、生活用品等不同，逐园和班型标准以当年实际公开的招生、收费公示为准。","source":"https://fgw.sh.gov.cn/fgw_gfxwj/20260410/54dbd9e98166472d88cd1fedc0786e26.html"},
+ {"stages":["kindergarten"],"ownership":"private","title":"上海经认定普惠性民办幼儿园","text":"适用上限为每生每月 700 元。这是经认定普惠园的标准上限，不能当作任一民办幼儿园的实际收费。","source":"https://fgw.sh.gov.cn/fgw_jjjctk/20251201/3e836aea043b477084bc3995768cfdc7.html"}
+]

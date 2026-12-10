@@ -1,11 +1,14 @@
 import {schools,sources} from './data/xuhui-2026-junior.js';
 import mapConfig from './map-config.js';
 import {districts,districtLabels,stages,districtKey,hrefOk,buildCatalog} from './catalog.js';
+import {recordKey,makeAdmissions,catchmentMatches} from './admissions.js?v=20261211-admissions';
+import {resolveStructure} from './structure.js?v=20261211-admissions';
 const $=s=>document.querySelector(s);
 const fieldsLabels={ownershipLabel:'办别原文',level:'机构等级',schoolCode:'学校代码',notice:'招生简章',enrollment:'招生计划',catchment:'招生范围'};
 const names={public:'公办',private:'民办',special:'特教',other:'其他',unknown:'未核实'};
 const nodes={q:$('#q'),district:$('#district'),stage:$('#stage'),year:$('#year'),list:$('#list'),details:$('#details'),count:$('#count')};
-let catalog=buildCatalog(schools,{}), pack=catalog.rows, packState='loading', missingPacks=[], policyDirs=new Map(), preschoolDirs=new Map();
+let catalog=resolveStructure(buildCatalog(schools,{})), pack=catalog.rows, packState='loading', missingPacks=[], policyDirs=new Map(), preschoolDirs=new Map();
+let admissions=makeAdmissions(null), admissionsStatus='loading';
 const perPage=20;let currentPage=1;
 const schoolKey=s=>[s.district,s.stage,s.year,s.id].join('/');
 function el(tag,txt,cls){const o=document.createElement(tag);if(txt!==undefined)o.textContent=txt;if(cls)o.className=cls;return o}
@@ -27,6 +30,9 @@ function renderCoverage(){
  const mapKey=d+'/'+st;
  const p=$('#coverage-summary'), holder=$('#coverage-table'), detail=$('#coverage-detail');
  const stat=packState==='loading'?'正在加载扩展资料。':missingPacks.length?'以下数据文件未加载：'+missingPacks.map(k=>stages[k]).join('、')+'。已加载资料仍可查看。':'';
+ const cs=pack.filter(s=>schoolAdmissions(s)?.catchment.length||s.feeder||s.campuses.some(c=>c.feeder)), fs=pack.filter(s=>admissions.table.get(recordKey(s))?.fees.length);
+ const profiles=pack.filter(s=>admissions.table.get(recordKey(s))?.profile).length;
+ $('#admissions-summary').textContent=admissionsStatus==='ready'?'逐校补充：公办入学范围或方式 '+cs.length+' 条（'+new Set(cs.map(s=>s.district)).size+' 区），收费公示 '+fs.length+' 条，已逐校核实特色简介 '+profiles+' 条。市级通用政策不计入逐校收费。':admissionsStatus==='loading'?'正在加载对口与收费资料。':'对口与收费补充资料未加载。其他资料仍可查看。';
  p.textContent=pack.length+' 条学校记录，'+[...catalog.cells.keys()].filter(k=>!k.startsWith('municipal/')).length+' 个区×学段有学校。'+stat;
  const table=el('table',undefined,'coverage-matrix'), tr=el('tr');
  for(const title of ['区域',...Object.values(stages)]){const th=el('th',title);th.scope='col';append(tr,th)}
@@ -77,8 +83,10 @@ function matches(s){
  if((nodes.district.value!=='all'&&s.district!==nodes.district.value)||(nodes.stage.value!=='all'&&s.stage!==nodes.stage.value)||(nodes.year.value!=='all'&&String(s.year??'unknown')!==nodes.year.value))return false;
  if(kind()!=='all'&&s.ownership!==kind())return false;
  const q=normalized(nodes.q.value).split(/\s+/).filter(Boolean);
+ const ad=schoolAdmissions(s);
+ if($('#scope-only').checked)return catchmentMatches(ad,nodes.q.value);
  const feed=[s.feeder,...s.campuses.map(c=>c.feeder)].filter(Boolean).flatMap(f=>[f.lottery,f.paired]);
- const raw=[s.name,s.type,s.districtName,s.stageName,...s.campuses.flatMap(c=>[c.name,c.address]),...feed,Object.values(s.fields||{}).map(fieldText).join(' ')].map(normalized).join(' ');
+ const raw=[s.name,s.type,s.districtName,s.stageName,...s.campuses.flatMap(c=>[c.name,c.address]),...feed,...(ad?.catchment||[]).map(x=>x.scopes.join(' ')),Object.values(s.fields||{}).map(fieldText).join(' ')].map(normalized).join(' ');
  return q.every(v=>raw.includes(v));
 }
 function renderList(){
@@ -86,7 +94,7 @@ function renderList(){
  currentPage=Math.min(currentPage,totalPages);
  nodes.count.textContent=(packState==='loading'?'扩展资料加载中 · ':'')+visible.length+' 条学校记录 · '+visible.reduce((sum,s)=>sum+s.campuses.length,0)+' 个公开校址记录';
  nodes.list.replaceChildren();
- if(!visible.length)append(nodes.list,el('p','暂无符合条件的学校条目。试试切换筛选，或查看下方资料覆盖；这里没有记录不等于没有学校。','empty'));
+ if(!visible.length)append(nodes.list,el('p',$('#scope-only').checked?(nodes.q.value.trim()?'未在已录入的对口原文中找到。可改搜居委会名、路名或官方小区名，再查本区招生原表。':'输入小区名、居委会或门牌后查询。'):'暂无符合条件的学校条目。试试切换筛选，或查看下方资料覆盖；这里没有记录不等于没有学校。','empty'));
  const shown=visible.slice((currentPage-1)*perPage,currentPage*perPage);
  for(const s of shown){
   const b=el('button',undefined,'school-row');b.type='button';if(current && schoolKey(s)===schoolKey(current))b.setAttribute('aria-current','true');
@@ -120,6 +128,76 @@ function fieldText(v){
  if(typeof v==='boolean')return v?'是':'否';
  return String(v??'').trim();
 }
+function schoolAdmissions(s){
+ const a=admissions.table.get(recordKey(s));
+ const parts=(s.campusAdmissions||[]).map(p=>{
+  const source=p.source, added=admissions.table.get(recordKey({...s,id:p.id}));
+  if(added?.catchment.length)return added.catchment.map(c=>({...c,type:p.label+' · '+c.type}));
+  return source&&p.original?[{year:source.year||2026,type:p.label+' · 官方划片范围',scopes:[fieldText(p.original)],source:source.url,geographic:true}]:[];
+ }).flat();
+ if(!parts.length)return a;
+ const catchment=[...(a?.catchment||[]),...parts];
+ return {...a,catchment,fees:a?.fees||[],text:catchment.filter(c=>c.geographic).flatMap(c=>c.scopes).join('\n').normalize('NFKC').toLowerCase().replace(/\s+/g,'')};
+}
+function renderStructure(parent,s){
+ const x=s.structure,box=append(el('section',undefined,'admissions-block'),el('h3','学校与校区关系'));
+ const code=s.fields?.['学校招生代码']||s.fields?.schoolCode;
+ if(x){
+  append(box,el('strong',x.status==='separate'?'官方另列招生单位':x.status==='directory'?'同一名录机构 · 多园区':'同一所学校 · 多校区'),el('p',x.note),citation({url:x.url,title:'学校与校区官方名录'}));
+ }else append(box,el('p',s.campuses.length>1?'官方资料列出多个地址，但本站尚未核实各地址之间的机构关系。':'按官方条目单列；与其他同名、附属、分校或集团校未建立合并关系。'));
+ if(code)append(box,el('p','招生代码：'+code+'。这是招生识别信息，不单凭代码判断是否独立设校。'));
+ append(parent,box);
+}
+function renderProfile(parent,s){
+ const profile=admissions.table.get(recordKey(s))?.profile;
+ const box=append(el('section',undefined,'admissions-block'),el('h3','学校简介'));
+ const basis=s.district==='municipal'?'官方名录将其列为市属学校，所在区另核。':'收录于'+s.districtName+'学校目录。';
+ const label=typeof s.type==='string'&&s.type?s.type:(s.ownership==='unknown'?s.stageName+'（办别待核）':names[s.ownership]+s.stageName);
+ const extra=s.stage==='kindergarten'&&s.fields?.level?'公示机构等级：'+s.fields.level+'。':'';
+ append(box,el('p',fieldText(profile?.summary)||s.name+'为'+label+'，'+basis+extra));
+ append(box,append(el('dl',undefined,'school-profile'),
+  ...[
+   ['办学特色',fieldText(profile?.features)||'尚未核实学校公示的特色资料。'],
+   ['梯队与定位',fieldText(profile?.tier)||'无统一官方梯队；本站暂无足够可比资料作分档。'],
+   ['升学表现',s.stage==='kindergarten'?'不以升学率评价幼儿园。':fieldText(profile?.outcomes)||'尚未核实有明确年份、统计范围和分母的公开升学数据。'],
+   ['口碑',fieldText(profile?.reputation)||'暂无可核验的代表性调查，不用个别网帖作整体评价。']
+  ].flatMap(([k,v])=>[el('dt',k),el('dd',v)])));
+ if(profile)append(box,append(el('ul'),...profile.sources.map(x=>append(el('li'),citation(x)))));
+ else if(s.expansion&&s.citations.length)append(box,citation(s.citations[0]));
+ else if(!s.expansion)append(box,ref('schools',s.schoolPage));
+ append(parent,box);
+}
+function renderAdmissions(parent,s){
+ const a=schoolAdmissions(s);
+ if(s.ownership==='public'&&['primary','junior'].includes(s.stage)){
+  const box=append(el('section',undefined,'admissions-block'),el('h3','公办对口范围与入学方式'));
+  if(a?.catchment.length){
+   for(const x of a.catchment){
+    const fold=el('details',undefined,'admissions-entry');
+    fold.open=x.scopes.length<=8||$('#scope-only').checked;
+    append(fold,el('summary',x.year+' 年 · '+x.type+(x.scopes.length>1?'（'+x.scopes.length+' 条）':'')));
+    if(x.note)append(fold,el('p',x.note));
+    append(fold,append(el('ul'),...x.scopes.map(scope=>el('li',scope))),citation({url:x.source,title:'对口范围／入学方式原文',year:x.year}));
+    append(box,fold);
+   }
+  }else if(s.feeder||s.campuses.some(c=>c.feeder))append(box,el('p','这所学校的对口小学／派位规则见下方校区资料，不等于按住址直接对口。'));
+  else append(box,el('p',admissionsStatus==='loading'?'正在加载补充资料。':'本站未核实逐校对口范围。'));
+  if(!a?.catchment.length&&policyDirs.has(s.district)){
+   append(box,append(el('ul'),...policyDirs.get(s.district).map(src=>append(el('li'),citation(src)))));
+  }
+  append(box,el('p','小区、居委会、门牌、对口小学和派位分开显示。对口不等于保证录取；须核对当年原表、地址范围及资格条件。'));
+  append(parent,box);
+ }
+ const fee=append(el('section',undefined,'admissions-block'),el('h3','学费与其他收费'));
+ for(const x of a?.fees||[]){
+  append(fee,append(el('div',undefined,'admissions-entry'),el('strong',x.year+' 年公示'),append(el('ul'),...x.items.map(y=>el('li',y.label+'：'+y.value))),...(x.note?[el('p',x.note)]:[]),citation({url:x.source,title:'收费或招生公示原文',year:x.year})));
+ }
+ const rules=admissions.rules.filter(r=>r.stages.includes(s.stage)&&(!r.ownership||r.ownership===s.ownership));
+ if(!a?.fees.length&&!rules.some(r=>r.substitutes))append(fee,el('p',admissionsStatus==='loading'?'正在加载收费资料。':'本站未核实该校收费金额，不代表免费。'));
+ for(const r of rules)append(fee,append(el('div',undefined,'admissions-entry'),el('strong',r.title),el('p',r.text),citation({url:r.source,title:'收费政策原文'})));
+ append(fee,el('p','学费、住宿费、保育教育费及其他费用分别列示，不合计为实缴价。以对应学年、班型和学生类别的公示为准。'));
+ append(parent,fee);
+}
 function renderDetail(s,wanted){
  const d=nodes.details;d.replaceChildren();
  if(!s){append(d,el('h2','学校详情'),el('p','点选学校即可查看。'));return}
@@ -129,6 +207,9 @@ function renderDetail(s,wanted){
  button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);button.textContent='已复制'}catch{button.textContent='可从浏览器地址栏复制'}});
  const actions=append(el('div',undefined,'detail-actions'),button);
  if(hrefOk(s.website))append(actions,ext(s.website,'学校官网 ↗','outline'));append(d,actions);
+ renderStructure(d,s);
+ renderProfile(d,s);
+ renderAdmissions(d,s);
  if(s.expansion){
   const details=append(el('section'),el('h3','公开校址'));
   if(!s.campuses.length)append(details,el('p','校址未核实，不在地图上生成点位。'));
@@ -200,12 +281,12 @@ function route(){
  const q=new URLSearchParams(location.search), d=districtKey(q.get('district')), st=q.get('stage'), year=q.get('year');
  nodes.district.value=d||'all';nodes.stage.value=stages[st]?st:'all';nodes.year.value=[...nodes.year.options].some(o=>o.value===year)?year:'all';
  fitDone=false;currentPage=1;
- const s=pack.find(x=>x.id===q.get('school')&&(!d||x.district===d)&&(!st||x.stage===st)&&(!year||String(x.year??'unknown')===year));
+ const s=pack.find(x=>(x.id===q.get('school')||Object.hasOwn(x.aliases||{},q.get('school')||''))&&(!d||x.district===d)&&(!st||x.stage===st)&&(!year||String(x.year??'unknown')===year));
  if(s){
   nodes.stage.value=s.stage;nodes.district.value=s.district;nodes.year.value=String(s.year??'unknown');
   nodes.q.value='';document.querySelector('input[value=all][name=kind]').checked=true;
   currentPage=Math.floor(Math.max(0,pack.filter(matches).indexOf(s))/perPage)+1;
-  select(s,q.get('campus'),false);
+  select(s,s.aliases?.[q.get('school')]||q.get('campus'),false);
  }else {current=null;activeCampus=null;renderDetail(null);renderList()}
  renderCoverage();
 }
@@ -287,9 +368,16 @@ async function loadMaps(){
 }
 listOptions();writeSources();
 nodes.q.addEventListener('input',()=>{currentPage=1;fitDone=false;renderList()});
+$('#scope-only').addEventListener('change',()=>{currentPage=1;fitDone=false;renderList()});
 for(const n of [nodes.district,nodes.stage,nodes.year,$('#ownership')])n.addEventListener('change',changeFilters);
 window.addEventListener('popstate',route);route();
 const loadedPacks={};
+fetch(new URL('./data/admissions-2026.json?v=20261211-admissions',import.meta.url)).then(r=>{
+ if(!r.ok)throw Error('missing admissions data');return r.json();
+}).then(data=>{
+ admissions=makeAdmissions(data);admissionsStatus='ready';
+}).catch(()=>{admissionsStatus='error'}).finally(()=>{renderList();renderCoverage();if(current)renderDetail(current,activeCampus)});
+
 fetch(new URL('./data/expansion/policy-sources.json',import.meta.url)).then(res=>res.ok?res.json():null).then(policy=>{
  if(!policy)return;
  const checked=list=>Array.isArray(list)?list.filter(x=>hrefOk(x?.url)&&typeof x.title==='string'):[];
@@ -314,7 +402,7 @@ Promise.all(Object.keys(stages).map(async stage=>{
   loadedPacks[stage]=object;
  }catch{missingPacks.push(stage)}
 })).then(()=>{
- catalog=buildCatalog(schools,Object.fromEntries(Object.keys(stages).map(k=>[k,loadedPacks[k]])));
+ catalog=resolveStructure(buildCatalog(schools,Object.fromEntries(Object.keys(stages).map(k=>[k,loadedPacks[k]]))));
  pack=catalog.rows;packState='done';
  if(location.search===initialLink&&new URLSearchParams(location.search).has('school'))route();else{renderList();renderCoverage()}
 });

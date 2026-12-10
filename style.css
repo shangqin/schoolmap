@@ -28,3 +28,6 @@ header{background:var(--brand);color:white}.mast{height:66px;display:flex;align-
 #coverage-detail{margin-top:12px}
 #coverage-detail h3{font-size:15px}
 @media(max-width:480px){.coverage-matrix :is(td,th){padding:4px 3px}.coverage-chip{padding-inline:3px;font-size:11px}.coverage-chip[aria-pressed=true]{padding-inline:2px}.map-head{align-items:start}.map-head h2{white-space:nowrap}}
+
+.scope-mode{margin-top:.4rem;display:flex;align-items:center;gap:.4rem}.scope-mode input{width:auto;flex:none}.search-tip{font-size:.8rem;line-height:1.42;margin:.2rem 0 .75rem;color:#526471}.admissions-entry{background:#f4f8f8;border:1px solid #dbe8e8;border-radius:.55rem;margin:.55rem 0;padding:.55rem .7rem;overflow-wrap:anywhere}.admissions-entry ul{margin:.35rem 0 .5rem;padding-left:1.3rem;max-height:23rem;overflow:auto}.admissions-entry summary{cursor:pointer;font-weight:650}.admissions-block .source-link{display:inline-block}
+.school-profile{display:grid;grid-template-columns:minmax(4.9rem,auto) 1fr;gap:.45rem .65rem;margin:.7rem 0}.school-profile dt{font-weight:650}.school-profile dd{margin:0;min-width:0;overflow-wrap:anywhere}
