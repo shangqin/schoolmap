@@ -5,36 +5,19 @@
 <meta name="description" content="上海16区幼儿园、小学、初中和高中学校查询与官方招生来源索引。">
 <meta name="theme-color" content="#102c2e">
 <title>上海学校地图</title>
-<link rel="stylesheet" href="./style.css?v=20261211-policy">
-<script type="module" src="./app.js?v=20261211-seats"></script>
-<script type="module" src="./policies.js?v=20261211-policy"></script>
+<link rel="stylesheet" href="./style.css?v=20261211-split">
+<script type="module" src="./app.js?v=20261211-split"></script>
+<script defer src="./legacy-policy-link.js?v=20261211-split"></script>
 </head>
 <body>
 <a class="skip" href="#content">跳至内容</a>
-<header><div class="frame mast"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">⌖</span> 上海学校地图</a><nav class="head-nav" aria-label="页面导航"><a href="#policies">入学政策</a><a href="#schools">学校地图</a><a href="#coverage">覆盖与来源</a></nav></div></header>
+<header><div class="frame mast"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">⌖</span> 上海学校地图</a><nav class="head-nav" aria-label="主导航"><a href="./" aria-current="page">学校查询</a><a href="./policies.html">入学政策</a></nav></div></header>
 <main id="content" class="frame">
   <section class="intro">
-    <div><p class="eyebrow">上海市 / 16 个区 / 4 个学段</p><h1>上海学校地图</h1><p class="sub">按区域、学段和办学性质找学校。已核对的校址、招生文件和入学方式可在详情里查看。</p></div>
+    <div><p class="eyebrow">上海市 / 16 个区 / 4 个学段</p><h1>学校查询</h1><p class="sub">按区域、学段和办学性质找学校。已核对的校址、招生文件和入学方式可在详情里查看。</p></div>
     <div class="edition"><span class="status-dot" aria-hidden="true"></span> 公开资料索引</div>
   </section>
-  <section id="policies" class="policy" aria-labelledby="policy-heading">
-    <header class="policy-heading"><p class="eyebrow">先看规则，再查对口</p><h2 id="policy-heading">上海入学政策</h2><p>以 2026 年完整招生规则作对照；已发布的 2027 年通知另列，不把旧政策当承诺。</p></header>
-    <h3>全市规则 · 四个学段</h3>
-    <div class="policy-grid" id="policy-city"><p>正在加载市级政策。</p></div>
-    <div id="policy-updates" class="policy-updates"></div>
-    <div class="policy-district-heading"><h3>各区政策与差异</h3><p id="policy-status" aria-live="polite">正在核对各区来源。</p></div>
-    <div class="policy-controls">
-      <label>查看区政策 <select id="policy-district" aria-label="查看区政策"></select></label>
-      <label>对比学段 <select id="policy-stage" aria-label="对比学段"></select></label>
-    </div>
-    <div id="policy-detail" tabindex="-1"></div>
-    <details class="policy-compare"><summary id="policy-compare-title">横向比较 16 区</summary>
-      <p>下面仅比较所选学段。标签表示该因素在原文中起作用，不代表每个学生都须满足所有条件。</p>
-      <div class="policy-grid policy-compare-grid" id="policy-comparison"></div>
-    </details>
-    <p class="policy-caveat">户籍决定部分报名资格，不一定等于对口；学籍是就读记录，不等于户籍。房产、实际居住、报名区、资格核验和排序按当年具体文件判断。</p>
-  </section>
-  <aside class="notice">各区各学段的资料完整度不同。高中区筛选按考试院名录归属，可能与校址所在区不同。文件年份不等于当前招生年度；入学资格与招生范围请以当年官方公告为准。</aside>
+  <aside class="notice">入学资格与对口范围以当年公告为准。<a href="./policies.html">查看上海及各区入学政策 ↗</a> · <a href="#coverage">资料覆盖与来源 ↘</a></aside>
   <section id="schools" class="workspace" aria-label="查找学校">
     <div class="browser">
       <div class="controls">
@@ -80,6 +63,6 @@
   <section id="coverage" class="sources"><h2>资料覆盖</h2><p>每格数字是已收录的学校条目，不是该区全部学校数。仅有官方入口时不计入学校数；空格不表示没有学校。</p><p id="coverage-summary" aria-live="polite"></p><p id="admissions-summary"></p><p id="seat-summary"></p><div id="coverage-table" class="table-scroll"></div><div id="coverage-detail" tabindex="-1"></div></section>
   <section id="sources" class="sources"><h2>资料来源与口径</h2><p>招生计划人数与班级数按原文件单位展示，不互相推算。招生班级数及校况来自区级汇总，和实际录取人数不同。校友或个人资料不收录。官方文件未见的字段不作猜测。</p><h3>徐汇初中原文</h3><ul id="source-links"></ul><div id="other-sources"></div></section>
 </main>
-<footer class="frame">上海学校地图 · 上海16区 <span>资料完整度因区和学段而异。</span></footer>
+<footer class="frame">上海学校地图 · 上海16区 <a href="./policies.html">查看入学政策 ↗</a></footer>
 <noscript><p>请启用 JavaScript 使用筛选；亦可打开 <a href="https://www.xuhui.gov.cn/egov/info/cat/214">徐汇区初中招生官方目录</a>。</p></noscript>
 </body></html>

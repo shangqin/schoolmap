@@ -175,6 +175,12 @@ function renderProfile(parent,s){
  else if(!s.expansion)append(box,ref('schools',s.schoolPage));
  append(parent,box);
 }
+function scopeItem(value){
+ const node=el('li'), q=nodes.q.value.trim();
+ const i=q?value.indexOf(q):-1;
+ if(i<0)return append(node,document.createTextNode(value));
+ return append(node,document.createTextNode(value.slice(0,i)),el('mark',value.slice(i,i+q.length),'scope-highlight'),document.createTextNode(value.slice(i+q.length)));
+}
 function renderAdmissions(parent,s){
  const a=schoolAdmissions(s);
  if(s.ownership==='public'&&['primary','junior'].includes(s.stage)){
@@ -185,7 +191,7 @@ function renderAdmissions(parent,s){
     fold.open=x.scopes.length<=8||$('#scope-only').checked;
     append(fold,el('summary',x.year+' 年 · '+x.type+(x.scopes.length>1?'（'+x.scopes.length+' 条）':'')));
     if(x.note)append(fold,el('p',x.note));
-    append(fold,append(el('ul'),...x.scopes.map(scope=>el('li',scope))),citation({url:x.source,title:'对口范围／入学方式原文',year:x.year}));
+    append(fold,append(el('ul'),...x.scopes.map(scopeItem)),citation({url:x.source,title:'对口范围／入学方式原文',year:x.year}));
     append(box,fold);
    }
   }else if(s.feeder||s.campuses.some(c=>c.feeder))append(box,el('p','这所学校的对口小学／派位规则见下方校区资料，不等于按住址直接对口。'));
@@ -193,12 +199,12 @@ function renderAdmissions(parent,s){
   if(!a?.catchment.length&&policyDirs.has(s.district)){
    append(box,append(el('ul'),...policyDirs.get(s.district).map(src=>append(el('li'),citation(src)))));
   }
-  append(box,el('p','小区、居委会、门牌、对口小学和派位分开显示。对口不等于保证录取；须核对当年原表、地址范围及资格条件。'));
+  append(box,append(el('p',undefined,'policy-caveat'),el('strong','对口不等于保证录取。','key-term'),document.createTextNode(' 须核对当年原表、地址范围及资格条件。')));
   append(parent,box);
  }
  const fee=append(el('section',undefined,'admissions-block'),el('h3','学费与其他收费'));
  for(const x of a?.fees||[]){
-  append(fee,append(el('div',undefined,'admissions-entry'),el('strong',x.year+' 年公示'),append(el('ul'),...x.items.map(y=>el('li',y.label+'：'+y.value))),...(x.note?[el('p',x.note)]:[]),citation({url:x.source,title:'收费或招生公示原文',year:x.year})));
+  append(fee,append(el('div',undefined,'admissions-entry'),el('strong',x.year+' 年公示'),append(el('ul'),...x.items.map(y=>append(el('li',undefined,'fee-line'),document.createTextNode(y.label+'：'),el('strong',y.value,'key-term fee-value')))),...(x.note?[el('p',x.note)]:[]),citation({url:x.source,title:'收费或招生公示原文',year:x.year})));
  }
  const rules=admissions.rules.filter(r=>r.stages.includes(s.stage)&&(!r.ownership||r.ownership===s.ownership));
  if(!a?.fees.length&&!rules.some(r=>r.substitutes))append(fee,el('p',admissionsStatus==='loading'?'正在加载收费资料。':'本站未核实该校收费金额，不代表免费。'));
@@ -209,7 +215,7 @@ function renderAdmissions(parent,s){
 function renderGovernmentSeats(parent,s){
  const a=seatInfo(s,seatIndex);
  if(a.status==='na')return;
- const box=append(el('section',undefined,'admissions-block'),el('h3','政府购买学位'),el('strong','2026 年 · '+a.label));
+ const box=append(el('section',undefined,'admissions-block'),el('h3','政府购买学位'),el('strong','2026 年 · '+a.label,'seat-status '+a.status));
  if(a.entries.length){
   const lines=a.entries.map(x=>append(el('li'),el('span',x.scope==='plan'?(x.status==='yes'?'计划标注纳入：':'计划标注未纳入：')+x.label:'学校层面的招生公示标注：'+(x.status==='yes'?'是':'否')),el('br'),citation({url:x.source,title:'该区分类招生计划',year:x.year})));
   append(box,append(el('ul'),...lines));
@@ -226,10 +232,10 @@ function renderDetail(s,wanted){
  button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);button.textContent='已复制'}catch{button.textContent='可从浏览器地址栏复制'}});
  const actions=append(el('div',undefined,'detail-actions'),button);
  if(hrefOk(s.website))append(actions,ext(s.website,'学校官网 ↗','outline'));append(d,actions);
- renderStructure(d,s);
- renderProfile(d,s);
  renderGovernmentSeats(d,s);
  renderAdmissions(d,s);
+ renderStructure(d,s);
+ renderProfile(d,s);
  if(s.expansion){
   const details=append(el('section'),el('h3','公开校址'));
   if(!s.campuses.length)append(details,el('p','校址未核实，不在地图上生成点位。'));
