@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="高考官方统计：各地报名、实考、录取和本科批次数据，逐行附官方来源。">
+<title>高考录取数据 · 学校地图</title>
+<link rel="stylesheet" href="../style.css?v=20261211-city">
+<link rel="stylesheet" href="./stats.css?v=20261211">
+<script type="module" src="./stats.js?v=20261211"></script>
+</head><body><a class="skip" href="#content">跳至正文</a>
+<header><div class="frame mast"><a class="brand" href="../"><span aria-hidden="true" class="brand-icon">⌖</span> 学校地图</a><nav aria-label="主导航" class="head-nav"><a href="../">上海</a><a href="../nanjing/">南京</a><a href="./" aria-current="page">高考数据</a></nav></div></header>
+<main class="frame" id="content">
+ <section class="intro"><div><p class="eyebrow">官方来源 / 按年与地区查找</p><h1>高考录取数据</h1><p class="sub">区分报名、实际参加考试、实际录取与招生计划。没有可比数据，不硬排。</p></div></section>
+ <nav class="city-switch" aria-label="高考页面章节"><a href="#stats">历年统计</a><a href="#ranking">录取轻松榜</a><a href="#universities">顶尖高校</a></nav>
+ <section id="stats" class="policy">
+  <h2>历年统计 · 全国与各省级地区</h2>
+  <p class="policy-caveat">覆盖中国大陆 31 个省级地区作为查询入口，实际数字以已收录证据为限。全国历史样本不代替省级数据。括号与说明均为口径提示。</p>
+  <div class="policy-controls"><label>地区<select id="region"></select></label><label>年份<select id="year"></select></label></div>
+  <p id="data-status" role="status">正在加载已核实的统计。</p>
+  <div id="stat-table" class="table-scroll" tabindex="0" aria-label="高考统计表，可横向滚动"></div>
+  <details><summary>这些数字为什么不能随便相除？</summary><ul>
+   <li><strong>报名人数不等于实考人数。</strong> 保送、单招、春季或职业对口等类别可能被纳入或排除，按原文标注。</li>
+   <li><strong>本科线上人数不是实际本科录取人数。</strong> 教育事业统计中的高校招生规模也不直接等于本地高考录取。</li>
+   <li><strong>一本／二本仅展示历史官方实际录取数。</strong> 本科合并地区不按特控线反推，也不把普通本科视为一本。</li>
+  </ul></details>
+ </section>
+ <section id="ranking" class="policy">
+  <h2>高考录取轻松榜</h2>
+  <p>这里只比较<strong>实际本科录取机会</strong>的一个量化切面。以<strong>同年度、同一统计对象的实际本科录取人数 ÷ 实际应考或报名人数</strong>比较，报名和实考分榜；不据此给试卷难度、个人录取机会或整个省份教育质量打分。</p>
+  <div class="policy-controls"><label>榜单年份<select id="rank-year"></select></label><label>分母口径<select id="rank-den"><option value="examinees">实际参考人数</option><option value="registrations">报名人数</option></select></label></div>
+  <p class="policy-caveat" id="rank-status" role="status"></p><div id="rank-table" class="table-scroll"></div>
+ </section>
+ <section id="universities" class="policy">
+  <h2>顶尖高校在各省的录取</h2>
+  <p>先做清华、北大分省核验，逐步加入有官方同口径数据的高校。<strong>招生计划、投档最低分和全校录取总数不能替代分省实际录取。</strong></p>
+  <div class="policy-controls"><label>高校<select id="uni-select"></select></label><label>地区<select id="uni-region"></select></label></div>
+  <p id="uni-status" role="status"></p><div id="uni-table" class="table-scroll"></div>
+  <div id="uni-sources" class="policy-grid"></div>
+ </section>
+</main><footer class="frame">高考录取数据 · 逐行链接到发布机构</footer>
+<noscript><p class="frame">请开启 JavaScript 查询。</p></noscript></body></html>

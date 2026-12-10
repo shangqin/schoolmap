@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102c2e">
+<meta name="description" content="上海历年中考人数、普通高中录取与各区同口径数据。"><title>上海中考录取数据 · 学校地图</title>
+<link rel="stylesheet" href="../style.css?v=20261211-city"><link rel="stylesheet" href="../gaokao/stats.css?v=20261211">
+<script type="module" src="./stats.js?v=20261211"></script>
+</head><body><a class="skip" href="#content">跳至正文</a>
+<header><div class="frame mast"><a class="brand" href="../"><span aria-hidden="true" class="brand-icon">⌖</span> 上海学校地图</a><nav class="head-nav" aria-label="主导航"><a href="../">学校查询</a><a href="../policies.html">入学政策</a><a href="./" aria-current="page">中考数据</a></nav></div></header>
+<main class="frame" id="content">
+<section class="intro"><div><p class="eyebrow">上海 / 全市与 16 区 / 官方资料</p><h1>上海中考录取数据</h1><p class="sub">报名、实际参考、普通高中录取与高中阶段总录取分开展示。</p></div></section>
+<nav class="city-switch" aria-label="页面章节"><a href="#stats">历年与分区</a><a href="#district-supply">各区普高招生</a><a href="#ranking">中考轻松榜</a><a href="../gaokao/">全国高考数据</a></nav>
+<section class="policy" id="stats">
+<h2>历年中考人数与录取率</h2>
+<p>“高中阶段”可以包括中职等，不等于普通高中。<strong>中考开考人数、参加招生录取人数和招生计划不是一回事。</strong></p>
+<div class="policy-controls"><label>地区<select id="region"></select></label><label>年份<select id="year"></select></label></div>
+<p id="stats-status" role="status">正在加载已核实数据。</p><div id="stats-table" class="table-scroll" aria-label="上海中考统计表，可横向滚动" tabindex="0"></div>
+<details><summary>怎样理解区级数字和缺项？</summary><ul>
+<li>报名区未必是学籍区，学校所在地也未必是录取考生的报名区。不同边界不能相除。</li>
+<li>“预计录取率”、普高招生计划、各校最低投档分以及高中校址所在地的招生量，不作为区级实际普高录取率。</li>
+<li>全市历史资料按原文保留年度及统计口径，表格未覆盖所有年份；空格不是 0。</li></ul></details>
+</section>
+<section class="policy" id="district-supply">
+<h2>各区普高学校招生数 · 另口径</h2>
+<p>这是市教委按<strong>学校统计地区</strong>发布的招生人数，可用来了解各区供给；不是该区中考报名考生的普高录取人数，<strong>不能用于计算本区录取率</strong>。</p>
+<p id="supply-status" role="status"></p><div id="supply-table" class="table-scroll"></div>
+</section>
+<section class="policy" id="ranking">
+<h2>中考轻松榜 · 只比同年普高录取率</h2>
+<p><strong>同一报名区的实际普高录取人数，除以同口径的考生人数。</strong> 只有分子、分母及区归属一致、有官方证据时才纳入；这不是试卷难度或个人结果排名。</p>
+<div class="policy-controls"><label>年份<select id="rank-year"></select></label><label>分母<select id="rank-den"><option value="examinees">实际参考人数</option><option value="registrations">报名人数</option></select></label></div>
+<p id="rank-status" class="policy-caveat" role="status"></p><div id="rank-table" class="table-scroll"></div>
+</section>
+</main><footer class="frame">上海学校地图 · 中考统计</footer>
+<noscript><p class="frame">请开启 JavaScript 使用查询。</p></noscript></body></html>

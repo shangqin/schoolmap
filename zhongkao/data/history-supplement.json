@@ -1,0 +1,7 @@
+[
+ {"region":"全市","year":2000,"scope":"统计公报公布的高中阶段升学率，不是普高录取率。","totalRate":97,"note":"没有把同篇高校录取率计入中考。","sources":[{"title":"上海市统计局：2000 年国民经济和社会发展统计公报","url":"https://www.shanghai.gov.cn/nw3994/20200813/0001-3994_88.html"}]},
+ {"region":"全市","year":2002,"registrations":185242,"admitted":182367,"totalRate":98.45,"scope":"报考初中毕业生、升入高中阶段各类学校。","note":"普通高中含综合高中与职业技校录取数之比不是考生普高录取率。","sources":[{"title":"上海市教委：2002 年高中阶段招生结果","url":"https://edu.sh.gov.cn/xwzx_bsxw/20020902/0015-xw_6803.html"}]},
+ {"region":"全市","year":2006,"undergraduate":68957,"admitted":116895,"totalRate":98,"scope":"考试院总结：普通高中实际录取数与全市高中阶段总录取按原表。","note":"普通高中不含单列的综合高中；98%为考试院公开的高中阶段总录取率，不作普高率。","sources":[{"title":"上海市教育考试院 2006 年招生总结附件｜计划执行表","url":"https://www.shmeea.edu.cn/page/03100/20070517/3676.html"}]},
+ {"region":"全市","year":2014,"registrations":76690,"admitted":74330,"totalRate":96.92,"scope":"考试院总结中的升学报考、实际高中阶段录取与总录取率；实考列取另一份开考公告，不是同一分母。","note":"分批次普高及国际课程未合计推率。","sources":[{"title":"上海市教育考试院：2014 年高中阶段招生总结","url":"https://www.shmeea.edu.cn/page/03200/20140809/3227.html"}]},
+ {"region":"全市","year":2015,"registrations":79000,"scope":"市教委考前公布符合中招报名条件的预计规模，不是最终实考人数。","note":"原文约7.9万；预计98%未作为实际录取率。","approx":["registrations"],"sources":[{"title":"上海市教委：2015 年中招政策","url":"https://edu.sh.gov.cn/xwzx_bsxw/20150323/0015-xw_80068.html"}]}
+]
