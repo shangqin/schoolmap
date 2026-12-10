@@ -1,0 +1,361 @@
+{
+  "year": 2026,
+  "scope": "只作官方政策入口，不代表已收录校级数据",
+  "city": [
+    {
+      "title": "上海市教委：2026年16区义务教育招生方案和细则",
+      "url": "https://edu.sh.gov.cn/mbjy_xwzx/20260410/4891ae12db774f1d94fa88f5ce50feee.html"
+    },
+    {
+      "title": "上海市教委：2026年适龄幼儿入园工作通知",
+      "url": "https://edu.sh.gov.cn/xxgk2_zdgz_rxgkyzs_01/20260409/9a3caeed9a0e41c898149e46af9d9203.html"
+    },
+    {
+      "title": "上海市教委：2026年高中阶段学校招生若干意见",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/923fcd6838744ca59c213daa3fb180fd"
+    }
+  ],
+  "districts": [
+    {
+      "district": "黄浦区",
+      "sources": [
+        {
+          "title": "上海市政府：2026年黄浦区公办小学与初中对口范围公示",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260410/9c44132766804da58f2dd4d28a58c2fe.html",
+          "year": 2026
+        },
+        {
+          "title": "黄浦区义务教育招生官方入口",
+          "url": "https://www.shhuangpu.gov.cn/zw/009002/009002004/009002004004/009002004004003/listIndex2.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "黄浦区幼儿园：实施意见",
+          "url": "https://www.shanghai.gov.cn/hpqxqjy/20260420/32fe4193d679456f94194479ba4372a4.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "徐汇区",
+      "sources": [
+        {
+          "title": "徐汇区教育局：2026 年招生公示",
+          "url": "https://www.xuhui.gov.cn/zhengwu/ztzl/ybld/2026/141/542819.html",
+          "year": 2026
+        },
+        {
+          "title": "徐汇区义务教育招生官方入口",
+          "url": "https://www.xuhui.gov.cn/egov/"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "徐汇区幼儿园：招生工作方案",
+          "url": "https://www.shanghai.gov.cn/xhqxqjy/20260421/c83b6efb6b4c43cb9071399f40215383.html",
+          "year": 2026
+        },
+        {
+          "title": "徐汇区幼儿园：徐汇教育招生考试专栏",
+          "url": "https://www.xuhui.gov.cn/egov/info/view/1192",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "长宁区",
+      "sources": [
+        {
+          "title": "长宁区教育局：2026 年招生公示",
+          "url": "https://zwgk.shcn.gov.cn/xxgk/ywjyzs-jyjzsgl/2026/97/81227.html",
+          "year": 2026
+        },
+        {
+          "title": "长宁区义务教育招生官方入口",
+          "url": "https://zwgk.shcn.gov.cn/xxgk/ywjyzs-jyjzsgl/index.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "长宁区幼儿园：入园工作通知",
+          "url": "https://zwgk.shcn.gov.cn/xxgk/zsrx-jyxx/2026/105/81305.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "静安区",
+      "sources": [
+        {
+          "title": "静安区义务教育招生官方入口",
+          "url": "https://www.jingan.gov.cn/sy/004009/004009010/004009010008/004009010008003/ssAnnounceFatherNew.html#educate2"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "静安区幼儿园：实施意见",
+          "url": "https://www.jingan.gov.cn/govxxgk/JA4/2026-04-15/e50b5210-82e2-4628-959d-5033442ca455.html",
+          "year": 2026
+        },
+        {
+          "title": "静安区幼儿园：招生通告",
+          "url": "https://www.jingan.gov.cn/sy/004009/004009010/004009010008/004009010008003/004009010008003001/20260422/0af8b068-54cb-4069-94e2-89f2d48c7a30.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "普陀区",
+      "sources": [
+        {
+          "title": "普陀区义务教育招生官方入口",
+          "url": "https://www.shpt.gov.cn/zhengwu/ywjyzs-jyjrxbkyzs/index.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "普陀区幼儿园：实施意见",
+          "url": "https://www.shpt.gov.cn/zhengwu/xqjy-jyjjcjy/2026/105/203198.html",
+          "year": 2026
+        },
+        {
+          "title": "普陀区幼儿园：幼儿园招生范围",
+          "url": "https://shpt.gov.cn/zhengwu/xqjyslyezs-jyjrxbkyzs/2026/105/203206.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "虹口区",
+      "sources": [
+        {
+          "title": "虹口区义务教育招生官方入口",
+          "url": "https://www.shhk.gov.cn/hkjy/zfxx/001007/moreinfo.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "虹口区幼儿园：实施意见",
+          "url": "https://www.shanghai.gov.cn/hkqxqjy/20260617/7614de05cac949f5b0311f4928f5e180.html",
+          "year": 2026
+        },
+        {
+          "title": "虹口区幼儿园：公办幼儿园招生计划和范围",
+          "url": "https://www.shhk.gov.cn/hkjy/zfxx/001007/001007004/20260415/ddac54f0-ffcd-4a10-baca-fb5a90db3122.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "杨浦区",
+      "sources": [
+        {
+          "title": "杨浦区教育局：2026 年招生公示",
+          "url": "https://www.shyp.gov.cn/shypq/yqyw-wb-jyjzl-ypzs-xxzs/20260407/503018.html",
+          "year": 2026
+        },
+        {
+          "title": "杨浦区义务教育招生官方入口",
+          "url": "https://www.shyp.gov.cn/shypq/yqyw-wb-jyjzl-ypzs/"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "杨浦区幼儿园：实施方案",
+          "url": "https://www.shyp.gov.cn/zhengwu/jyj-bmgw/2026/106/2651.html",
+          "year": 2026
+        },
+        {
+          "title": "杨浦区幼儿园：学前招生专栏",
+          "url": "https://www.shyp.gov.cn/shypq/yqyw-wb-jyjzl-ypzs-xqzs/index.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "闵行区",
+      "sources": [
+        {
+          "title": "闵行区义务教育招生官方入口",
+          "url": "https://zwgk.shmh.gov.cn/mh-xxgk-cms/website/mh_xxgk/xxgk_jyj_ywxx_8/List/list_0.htm"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "闵行区幼儿园：实施意见",
+          "url": "https://www.shanghai.gov.cn/mhqxqjy/20260626/6bad04c40d2d4d7ebfd719144d3b9710.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "宝山区",
+      "sources": [
+        {
+          "title": "宝山区义务教育招生官方入口",
+          "url": "https://xxgk.shbsq.gov.cn/zfxxgk/zfxxgksub.html?cate=029001005002&dept=002017"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "宝山区幼儿园：实施方案",
+          "url": "https://xxgk.shbsq.gov.cn/ztzl/zqhzzt/policydetail.html?policyguid=015dd1f8-44ce-4f56-a6e4-7ea52a629812",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "嘉定区",
+      "sources": [
+        {
+          "title": "嘉定区义务教育招生官方入口",
+          "url": "https://www.jiading.gov.cn/jiaoyu/publicity/zwgkbzml/zdgz/zsks/ywjyu"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "嘉定区幼儿园：实施意见",
+          "url": "https://www.shanghai.gov.cn/jdqxqjy/20260420/cd42fc0681904ba2969deeff8d5309e5.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "浦东新区",
+      "sources": [
+        {
+          "title": "上海市政府：2026年浦东新区民办中小学招生信息公示",
+          "url": "https://www.shanghai.gov.cn/pdxqywjy/20260427/f3a60f994e454ad8a535a9ed0a7fe4c1.html",
+          "year": 2026
+        },
+        {
+          "title": "浦东新区义务教育招生官方入口",
+          "url": "https://www.pudong.gov.cn/zwgk/ywjy-jyjzdgz/index.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "浦东区幼儿园：实施方案",
+          "url": "https://www.pudong.gov.cn/zwgk/xqjy-jyjzdgz/2026/105/354450.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "金山区",
+      "sources": [
+        {
+          "title": "金山区义务教育招生官方入口",
+          "url": "https://www.jinshan.gov.cn/zhengwu/jyj-zcxwj/index.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "金山区幼儿园：实施意见及招生范围",
+          "url": "https://www.shanghai.gov.cn/jsqxqjy/20260421/c30696a6055d49acbccb215c09150c17.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "松江区",
+      "sources": [
+        {
+          "title": "松江区教育局：2026 年招生公示",
+          "url": "https://www.songjiang.gov.cn/govxxgk/SHSJ15/2026-04-07/42173a88-e147-42f2-84e7-1110ac5d721c.html",
+          "year": 2026
+        },
+        {
+          "title": "松江区义务教育招生官方入口",
+          "url": "https://www.songjiang.gov.cn/Template/dynamic/currency/infoOpenList.html?categorynum=003004001001003"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "松江区幼儿园：实施方案",
+          "url": "https://www.songjiang.gov.cn/govxxgk/SHSJ15/2026-04-15/e6b552f3-793e-49b0-b35f-8c7b858c488d.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "青浦区",
+      "sources": [
+        {
+          "title": "青浦区教育局：2026 年招生公示",
+          "url": "https://www.shqp.gov.cn/zhengwu/eduzwgk/jcjy/ywjy/2026/304/983843.html",
+          "year": 2026
+        },
+        {
+          "title": "青浦区义务教育招生官方入口",
+          "url": "https://www.shqp.gov.cn/edu/eduzwgk/lm/jy/zs/cz/index.html"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "青浦区幼儿园：入园工作通知",
+          "url": "https://www.shqp.gov.cn/edu/eduzwgk/jcjy/xqjy/20260428/1369963.html",
+          "year": 2026
+        },
+        {
+          "title": "青浦区幼儿园：公办计划",
+          "url": "https://www.shanghai.gov.cn/qpqxqjy/20260509/041e78895dad4c51a65702064ca71c6b.html",
+          "year": 2026
+        },
+        {
+          "title": "青浦区幼儿园：民办计划",
+          "url": "https://www.shanghai.gov.cn/qpqxqjy/20260509/fc76ad0de0e540e99a57299318a98936.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "奉贤区",
+      "sources": [
+        {
+          "title": "奉贤区教育局：2026 年招生公示",
+          "url": "https://www.fengxian.gov.cn/jyj/gsgg/20260401/105015.html",
+          "year": 2026
+        },
+        {
+          "title": "奉贤区义务教育招生官方入口",
+          "url": "https://xxgk.fengxian.gov.cn/dir/comm/3499"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "奉贤区幼儿园：入园工作通知",
+          "url": "https://www.fengxian.gov.cn/jiaoyu/20260415/a1e8691eb7474a9c8335f30c1782f4ee.html",
+          "year": 2026
+        },
+        {
+          "title": "奉贤区幼儿园：招生入学汇总",
+          "url": "https://www.fengxian.gov.cn/jyj/gsgg/20260401/105017.html",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "district": "崇明区",
+      "sources": [
+        {
+          "title": "崇明区教育局：2026 年招生公示",
+          "url": "https://www.shcm.gov.cn/govxxgk/qjyj/2026-04-07/cb820b62-2506-45ae-b2f8-f62f56d3c230.html",
+          "year": 2026
+        },
+        {
+          "title": "崇明区义务教育招生官方入口",
+          "url": "https://www.shcm.gov.cn/goverList.html?deptcode=002003&categorynum=009034"
+        }
+      ],
+      "kindergartenSources": [
+        {
+          "title": "崇明区幼儿园：实施方案",
+          "url": "https://www.shanghai.gov.cn/cmqxqjy/20260421/a28a15aedf7740f68ec6be1dfd4e79d9.html",
+          "year": 2026
+        }
+      ]
+    }
+  ]
+}

@@ -1,42 +1,110 @@
 import {schools,sources} from './data/xuhui-2026-junior.js';
 import mapConfig from './map-config.js';
+import {districts,districtLabels,stages,districtKey,hrefOk,buildCatalog} from './catalog.js';
 const $=s=>document.querySelector(s);
-const names={public:'公办',private:'民办',special:'特教'};
+const fieldsLabels={ownershipLabel:'办别原文',level:'机构等级',schoolCode:'学校代码',notice:'招生简章',enrollment:'招生计划',catchment:'招生范围'};
+const names={public:'公办',private:'民办',special:'特教',other:'其他',unknown:'未核实'};
 const nodes={q:$('#q'),district:$('#district'),stage:$('#stage'),year:$('#year'),list:$('#list'),details:$('#details'),count:$('#count')};
-const pack=schools;
+let catalog=buildCatalog(schools,{}), pack=catalog.rows, packState='loading', missingPacks=[], policyDirs=new Map(), preschoolDirs=new Map();
+const perPage=20;let currentPage=1;
 const schoolKey=s=>[s.district,s.stage,s.year,s.id].join('/');
 function el(tag,txt,cls){const o=document.createElement(tag);if(txt!==undefined)o.textContent=txt;if(cls)o.className=cls;return o}
 function append(parent,...children){parent.append(...children);return parent}
 function ext(url,label,cls){if(!/^https?:\/\//i.test(url))throw new Error('Bad public source URL');const a=el('a',label,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function ref(id,page){const s=sources[id];return ext(s.url+(page?'#page='+page:''),s.title+(page?' · 第 '+page+' 页':''),'source-link')}
 function optionList(node,list){node.replaceChildren(...list.map(([v,k])=>{const o=el('option',k);o.value=v;return o}))}
-function uniq(list){return [...new Map(list)]}
-function listOptions(){optionList(nodes.district,uniq(pack.map(x=>[x.district,x.districtName])));optionList(nodes.stage,uniq(pack.map(x=>[x.stage,x.stageName])));optionList(nodes.year,uniq(pack.map(x=>[x.year,String(x.year)+' 年'])).sort((a,b)=>b[0]-a[0]))}
+function listOptions(){
+ optionList(nodes.district,[['all','全市'],...Object.entries(districtLabels)]);
+ optionList(nodes.stage,[['all','全部学段'],...Object.entries(stages)]);
+ optionList(nodes.year,[['all','不限招生年'],...([...new Set(schools.map(x=>x.year))].sort((a,b)=>b-a).map(y=>[y,y+' 年详细招生档案'])),['unknown','学校索引']]);
+}
+function citation(src){
+ const u=new URL(src.url);if(src.page)u.hash='page='+src.page;
+ return ext(u.href,src.title+(src.year?' · '+src.year+' 年':'')+(src.page?' · 第 '+src.page+' 页':'')+' ↗','source-link');
+}
+function renderCoverage(){
+ const d=nodes.district.value, st=nodes.stage.value, single=d!=='all'&&st!=='all';
+ const mapKey=d+'/'+st;
+ const p=$('#coverage-summary'), holder=$('#coverage-table'), detail=$('#coverage-detail');
+ const stat=packState==='loading'?'正在加载扩展资料。':missingPacks.length?'以下数据文件未加载：'+missingPacks.map(k=>stages[k]).join('、')+'。已加载资料仍可查看。':'';
+ p.textContent=pack.length+' 条学校记录，'+[...catalog.cells.keys()].filter(k=>!k.startsWith('municipal/')).length+' 个区×学段有学校。'+stat;
+ const table=el('table',undefined,'coverage-matrix'), tr=el('tr');
+ for(const title of ['区域',...Object.values(stages)]){const th=el('th',title);th.scope='col';append(tr,th)}
+ append(table,append(el('thead'),tr));
+ const body=el('tbody');
+ for(const [id,label] of Object.entries(districts)){
+  const row=el('tr'), labelEl=el('th',label);labelEl.scope='row';append(row,labelEl);
+  for(const [key,stage] of Object.entries(stages)){
+   const k=id+'/'+key, n=catalog.cells.get(k)?.length||0, info=catalog.coverage.get(k);
+   const hasSources=info?.sources.length||(['primary','junior'].includes(key)&&policyDirs.has(id))||(key==='kindergarten'&&preschoolDirs.has(id));
+   const label=n?n+' 条':hasSources?'官方入口':'待补资料';
+   const btn=el('button',label,'coverage-chip '+(n?'has-rows':hasSources?'has-entry':'is-pending'));btn.type='button';
+   if(k===mapKey)btn.setAttribute('aria-pressed','true');else btn.setAttribute('aria-pressed','false');
+   btn.setAttribute('aria-label',districts[id]+stage+'，'+label);
+   btn.addEventListener('click',()=>{nodes.district.value=id;nodes.stage.value=key;nodes.year.value='all';nodes.q.value='';document.querySelector('input[value=all][name=kind]').checked=true;changeFilters();$('#coverage-detail').focus()});
+   append(row,append(el('td'),btn));
+  }
+  append(body,row);
+ }
+ append(table,body);
+ const expanded=holder.querySelector('details')?.open||false;
+ const fold=el('details',undefined,'coverage-fold');fold.open=expanded;append(fold,el('summary','查看 16 区 × 4 学段覆盖表'),table);
+ holder.replaceChildren(fold);
+ detail.replaceChildren();
+ const municipalN=pack.filter(s=>s.district==='municipal').length;
+ if(municipalN){const button=el('button','查看市属学校（'+municipalN+' 条）','outline');button.type='button';button.addEventListener('click',()=>{nodes.district.value='municipal';nodes.stage.value='all';nodes.year.value='all';nodes.q.value='';document.querySelector('input[value=all][name=kind]').checked=true;changeFilters();nodes.district.focus()});append(detail,el('p','官方名录市属记录单列，不计入 16 区覆盖表。'),button)}
+ if(single){
+  const info=catalog.coverage.get(mapKey), n=catalog.cells.get(mapKey)?.length||0;
+  const desc=info?.status==='verified'?'有已核对的官方资料，不代表该区学校名录完整。':info?.status==='partial'?'仅核对到部分资料。':'资料待补，不能据此判断学校数量或是否招生。';
+  append(detail,el('h3',districtLabels[d]+' · '+stages[st]),el('p',n+' 条收录学校。'+desc));
+  for(const note of info?.notes||[])append(detail,el('p',note));
+  if(info?.sources.length)append(detail,append(el('ul'),...info.sources.map(src=>append(el('li'),citation(src)))));
+  const directory=st==='kindergarten'?preschoolDirs.get(d):['primary','junior'].includes(st)?policyDirs.get(d):null;
+  if(directory?.length){
+   append(detail,el('p','该区招生政策入口（不计入学校条目）：'),append(el('ul'),...directory.map(src=>append(el('li'),citation(src)))));
+  }
+  if(mapKey==='xuhui/junior')append(detail,append(el('ul'),...['schools','public','private','latest'].map(id=>append(el('li'),ref(id)))));
+ }else{append(detail,el('p','选择覆盖表中的区与学段，可以查看该组合的收录状态和可用官方入口。'))}
+}
 function mapLink(c){const q=new URLSearchParams({keyword:c.address,city:'310000',view:'map',callnative:'0',src:'schoolmap'});return 'https://uri.amap.com/search?'+q}
-function writeSources(){const list=$('#source-links');for(const [id,s] of Object.entries(sources))append(list,append(el('li'),ref(id),el('span',s.date?' · '+s.date:'')));append(list,el('li','本页数据核对日期：2026-12-10；学校资料年份：2026。'))}
-let current=null,activeCampus=null, map=null,mapsApi=null,loaded=false,generation=0,fitDone=false;
-const marks=new Map(),points=new Map();
+function writeSources(){const list=$('#source-links');for(const [id,s] of Object.entries(sources))append(list,append(el('li'),ref(id),el('span',s.date?' · '+s.date:'')));append(list,el('li','本页数据核对日期：2026-12-10；本节徐汇初中专题文件年份：2026。'))}
+let current=null,activeCampus=null, map=null,mapsApi=null,fitDone=false;
+const marks=new Map(),points=new Map(),attempted=new Set();
+let geocoder=null, pending=[], geocoding=false;
 const kind=()=>document.querySelector('input[name=kind]:checked').value;
 const normalized=s=>String(s??'').trim().normalize('NFKC').toLowerCase();
 function matches(s){
- if(s.district!==nodes.district.value||s.stage!==nodes.stage.value||String(s.year)!==nodes.year.value)return false;
+ if((nodes.district.value!=='all'&&s.district!==nodes.district.value)||(nodes.stage.value!=='all'&&s.stage!==nodes.stage.value)||(nodes.year.value!=='all'&&String(s.year??'unknown')!==nodes.year.value))return false;
  if(kind()!=='all'&&s.ownership!==kind())return false;
  const q=normalized(nodes.q.value).split(/\s+/).filter(Boolean);
  const feed=[s.feeder,...s.campuses.map(c=>c.feeder)].filter(Boolean).flatMap(f=>[f.lottery,f.paired]);
- const raw=[s.name,s.type,...s.campuses.flatMap(c=>[c.name,c.address]),...feed].map(normalized).join(' ');
+ const raw=[s.name,s.type,s.districtName,s.stageName,...s.campuses.flatMap(c=>[c.name,c.address]),...feed,Object.values(s.fields||{}).map(fieldText).join(' ')].map(normalized).join(' ');
  return q.every(v=>raw.includes(v));
 }
 function renderList(){
- const visible=pack.filter(matches);
- nodes.count.textContent=visible.length+' 所学校 · '+visible.reduce((sum,s)=>sum+s.campuses.length,0)+' 个公示校址';
+ const visible=pack.filter(matches), totalPages=Math.max(1,Math.ceil(visible.length/perPage)), pager=$('#pages');
+ currentPage=Math.min(currentPage,totalPages);
+ nodes.count.textContent=(packState==='loading'?'扩展资料加载中 · ':'')+visible.length+' 条学校记录 · '+visible.reduce((sum,s)=>sum+s.campuses.length,0)+' 个公开校址记录';
  nodes.list.replaceChildren();
- if(!visible.length)append(nodes.list,el('p','没有符合条件的学校。试试缩短关键词或切换办学性质。','empty'));
- for(const s of visible){
+ if(!visible.length)append(nodes.list,el('p','暂无符合条件的学校条目。试试切换筛选，或查看下方资料覆盖；这里没有记录不等于没有学校。','empty'));
+ const shown=visible.slice((currentPage-1)*perPage,currentPage*perPage);
+ for(const s of shown){
   const b=el('button',undefined,'school-row');b.type='button';if(current && schoolKey(s)===schoolKey(current))b.setAttribute('aria-current','true');
-  append(b,append(el('span',undefined,'row-head'),el('span',s.name,'row-name'),el('span',names[s.ownership],'tag '+s.ownership)),el('span',s.campuses[0].address.replace(/^上海市徐汇区/,'')+(s.campuses.length>1?' 等 '+s.campuses.length+' 个校址':''),'row-address'));
+  const addr=s.campuses[0]?.address||'校址未核实';
+  append(b,append(el('span',undefined,'row-head'),el('span',s.name,'row-name'),el('span',names[s.ownership],'tag '+s.ownership)),el('span',s.districtName+' · '+s.stageName+' · '+addr+(s.campuses.length>1?' 等 '+s.campuses.length+' 个校址':''),'row-address'));
   b.addEventListener('click',()=>select(s,null,true));append(nodes.list,b);
  }
- draw(visible);
+ pager.replaceChildren();pager.hidden=totalPages===1;
+ if(!pager.hidden){
+  for(const [label,delta] of [['上一页',-1],['下一页',1]]){
+   const b=el('button',label,'outline');b.type='button';b.disabled=currentPage+delta<1||currentPage+delta>totalPages;
+   if(delta===1)append(pager,el('span','第 '+currentPage+' / '+totalPages+' 页'));
+   b.addEventListener('click',()=>{currentPage+=delta;fitDone=false;renderList();nodes.list.scrollTop=0;nodes.list.firstElementChild?.focus({preventScroll:true})});append(pager,b);
+  }
+ }
+ const d=districts[nodes.district.value]||'上海市', stage=stages[nodes.stage.value]||'学校';
+ const external=$('#map-external');external.href=mapLink({address:d+stage});external.textContent='在高德搜索'+d+stage+' ↗';
+ draw(shown);if(map&&mapsApi)queueVisible(shown);
 }
 function fact(key,value){return append(el('div',key,'fact'),el('strong',value))}
 function showFeeder(parent,f){
@@ -46,14 +114,41 @@ function showFeeder(parent,f){
  if(f.paired)append(parent,el('p','原表对口入学栏：'+f.paired));
  append(parent,ref('public',f.page));
 }
+function fieldText(v){
+ if(Array.isArray(v))return v.map(fieldText).filter(Boolean).join('；');
+ if(v&&typeof v==='object')return Object.entries(v).map(([label,value])=>label+'：'+fieldText(value)).join('；');
+ if(typeof v==='boolean')return v?'是':'否';
+ return String(v??'').trim();
+}
 function renderDetail(s,wanted){
  const d=nodes.details;d.replaceChildren();
  if(!s){append(d,el('h2','学校详情'),el('p','点选学校即可查看。'));return}
  const row=append(el('div',undefined,'detail-heading'),el('h2',s.name),el('span',names[s.ownership],'tag '+s.ownership));
- append(d,row,el('p',s.districtName+' · '+s.stageName+' · '+s.type+' · '+s.year+' 年'));
+ append(d,row,el('p',[s.districtName,s.stageName,s.type,s.year?s.year+' 年':'官方学校索引'].filter(Boolean).join(' · ')));
  const button=el('button','复制详情链接','outline');button.type='button';
  button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);button.textContent='已复制'}catch{button.textContent='可从浏览器地址栏复制'}});
- append(d,append(el('div',undefined,'detail-actions'),button,ext(s.website,'学校官网 ↗','outline')));
+ const actions=append(el('div',undefined,'detail-actions'),button);
+ if(hrefOk(s.website))append(actions,ext(s.website,'学校官网 ↗','outline'));append(d,actions);
+ if(s.expansion){
+  const details=append(el('section'),el('h3','公开校址'));
+  if(!s.campuses.length)append(details,el('p','校址未核实，不在地图上生成点位。'));
+  for(const c of s.campuses){
+   const card=append(el('div',undefined,'campus'+(c.id===wanted?' is-selected':'')),el('strong',c.name),el('p',c.address),
+    ext(mapLink({...c,address:[districts[s.district]||'上海市',c.address].join(' ')}),'高德查询此校址 ↗','source-link'));
+   card.id='campus-'+c.id;append(details,card);
+  }
+  const f=append(el('section'),el('h3','招生与学校资料'));
+  for(const [label,v] of Object.entries(s.fields)){
+   if(label==='campuses'&&Array.isArray(v))continue;
+   const val=fieldText(v);if(val)append(f,el('p',(fieldsLabels[label]||label)+'：'+val));
+  }
+  append(f,el('p','招生简章、招生人数与入学范围如未单独列出，表示本站未核实，不代表没有。'));
+  const pages=append(el('section'),el('h3','官方资料来源'),append(el('ul'),...s.citations.map(src=>append(el('li'),citation(src)))));
+  const articles=append(el('section'),el('h3','学校分析文章'));
+  if(s.articles.length)append(articles,append(el('ul'),...s.articles.map(src=>append(el('li'),citation(src)))));
+  else append(articles,el('p','暂未发布。'));
+  append(d,details,f,pages,articles);return;
+ }
  const f=el('div',undefined,'detail-grid');
  append(f,fact('在校学生数（公示原表口径）',s.studentCount),fact('初中招生计划（班级数）',s.classes!==null?s.classes+' 班（校级）':s.campuses.some(c=>c.classes!==null)?'见各校区':'公示资料未核实'));
  if(s.plan)append(f,fact('民办招生计划总人数',s.plan.total+' 人'),fact('是否购买学位',s.plan.purchased?'是':'否'));
@@ -86,14 +181,33 @@ function renderDetail(s,wanted){
  if(s.articles.length){append(articles,append(el('ul'),...s.articles.map(a=>append(el('li'),ext(a.url,a.title,'source-link')))))}else append(articles,el('p','暂未发布。'));
  append(d,articles);
 }
+function syncFilters(url){
+ for(const [param,control] of [['district',nodes.district],['stage',nodes.stage],['year',nodes.year]]){
+  if(control.value!=='all')url.searchParams.set(param,control.value);else url.searchParams.delete(param);
+ }
+}
 function select(s,cid,push){
- current=s;activeCampus=cid;
- if(push){const url=new URL(location.href);url.searchParams.set('school',s.id);url.searchParams.set('district',s.district);url.searchParams.set('stage',s.stage);url.searchParams.set('year',s.year);if(cid)url.searchParams.set('campus',cid);else url.searchParams.delete('campus');history.pushState({},'',url)}
- renderDetail(s,cid);renderList();if(push){nodes.details.focus({preventScroll:true});nodes.details.scrollIntoView({block:'start'})}
+ current=s;activeCampus=s.campuses.some(c=>c.id===cid)?cid:null;
+ if(push){const url=new URL(location.href);url.searchParams.set('school',s.id);url.searchParams.set('district',s.district);url.searchParams.set('stage',s.stage);url.searchParams.set('year',s.year??'unknown');if(activeCampus)url.searchParams.set('campus',activeCampus);else url.searchParams.delete('campus');history.pushState({},'',url)}
+ renderDetail(s,activeCampus);renderList();if(push){nodes.details.focus({preventScroll:true});nodes.details.scrollIntoView({block:'start'})}
+}
+function changeFilters(){
+ currentPage=1;fitDone=false;current=null;activeCampus=null;
+ const url=new URL(location.href);url.searchParams.delete('school');url.searchParams.delete('campus');syncFilters(url);history.replaceState({},'',url);
+ renderDetail(null);renderList();renderCoverage();
 }
 function route(){
- const q=new URLSearchParams(location.search),s=pack.find(x=>x.id===q.get('school')&&(!q.get('district')||x.district===q.get('district'))&&(!q.get('stage')||x.stage===q.get('stage'))&&(!q.get('year')||String(x.year)===q.get('year')));if(s){nodes.stage.value=s.stage;nodes.district.value=s.district;nodes.year.value=s.year;select(s,q.get('campus'),false)}
- else{current=null;activeCampus=null;renderDetail(null);renderList()}
+ const q=new URLSearchParams(location.search), d=districtKey(q.get('district')), st=q.get('stage'), year=q.get('year');
+ nodes.district.value=d||'all';nodes.stage.value=stages[st]?st:'all';nodes.year.value=[...nodes.year.options].some(o=>o.value===year)?year:'all';
+ fitDone=false;currentPage=1;
+ const s=pack.find(x=>x.id===q.get('school')&&(!d||x.district===d)&&(!st||x.stage===st)&&(!year||String(x.year??'unknown')===year));
+ if(s){
+  nodes.stage.value=s.stage;nodes.district.value=s.district;nodes.year.value=String(s.year??'unknown');
+  nodes.q.value='';document.querySelector('input[value=all][name=kind]').checked=true;
+  currentPage=Math.floor(Math.max(0,pack.filter(matches).indexOf(s))/perPage)+1;
+  select(s,q.get('campus'),false);
+ }else {current=null;activeCampus=null;renderDetail(null);renderList()}
+ renderCoverage();
 }
 function pinFor(s){return el('span',names[s.ownership][0],'pin '+s.ownership)}
 function draw(visible){
@@ -103,14 +217,39 @@ function draw(visible){
  if(ons.length&&!fitDone){map.setFitView(ons,false,[35,35,35,35],15);fitDone=true}
  if(current){const c=activeCampus&&points.get(schoolKey(current)+'/'+activeCampus);if(c)map.setCenter(c)}
  const selectedCount=visible.reduce((a,s)=>a+s.campuses.length,0);
- $('#map-status').textContent='显示 '+ons.length+' / '+selectedCount+' 个校址。标记为高德地址解析结果，不代表学区边界。'+(loaded&&ons.length<selectedCount?' 未匹配到具体门牌的校址留在列表，不在图上猜测。':'');
+ $('#map-status').textContent='本页显示 '+ons.length+' / '+selectedCount+' 个校址。点位来自高德地址解析；未匹配到具体门牌的校址只留在列表，不代表学区边界。';
 }
 const lowNumber=t=>normalized(t).match(/\d+\s*(?:弄|号|村)/g)||[];
 function precise(c,o){
  const a=normalized(o.formattedAddress), cpart=normalized(c.address), nums=lowNumber(cpart);
- if(!a.includes('徐汇区')||!nums.length||!nums.every(n=>a.includes(n.replace(/\s+/g,''))))return false;
- const street=cpart.replace(/^上海市徐汇区/,'').match(/^\D{2,}(?=\d)/)?.[0];
+ if(!a.includes(o.schoolDistrict)||!nums.length||!nums.every(n=>a.includes(n.replace(/\s+/g,''))))return false;
+ const street=cpart.replace(/^上海市/,'').replace(o.schoolDistrict,'').trim().match(/^\D{2,}(?=\d)/)?.[0];
  return !!street&&a.includes(street)&&!!o.location&&/门牌|兴趣点|号/.test(o.level||'');
+}
+async function queueVisible(visible){
+ if(!geocoder)return;
+ if(current){
+  const c=activeCampus?current.campuses.find(x=>x.id===activeCampus):current.campuses[0];
+  if(c)visible=[current,...visible.filter(s=>s!==current)];
+ }
+ pending=visible.flatMap(s=>s.campuses.map(c=>[s,c])).filter(([s,c])=>!attempted.has(schoolKey(s)+'/'+c.id));
+ if(geocoding)return;
+ geocoding=true;
+ try{
+ while(pending.length){
+  const [s,c]=pending.shift(), k=schoolKey(s)+'/'+c.id;
+  if(attempted.has(k))continue;attempted.add(k);
+  if(c.position?.coordinate==='gcj02'&&Array.isArray(c.position.value)&&c.position.value.length===2&&c.position.value.every(Number.isFinite)){
+   addMark(s,c,c.position.value);fitDone=false;draw(pack.filter(matches).slice((currentPage-1)*perPage,currentPage*perPage));continue
+  }
+  const completeAddress=[(!districts[s.district]||c.address.includes(s.districtName))?'':s.districtName,c.address].filter(Boolean).join('');
+  const all=await callGeocoder(geocoder,completeAddress);
+  const o=all.find(x=>precise(c,{...x,schoolDistrict:s.districtName}));if(o)addMark(s,c,o.location);
+  if(o)fitDone=false;
+  draw(pack.filter(matches).slice((currentPage-1)*perPage,currentPage*perPage));
+  await new Promise(resolve=>setTimeout(resolve,140));
+ }
+ }finally{geocoding=false}
 }
 function callGeocoder(g,address){
  return new Promise(resolve=>{
@@ -143,23 +282,42 @@ async function loadMaps(){
  map=new mapsApi.Map('map',{zoom:12,center:[121.4375,31.174],viewMode:'2D'});
  await new Promise(resolve=>{const timer=setTimeout(resolve,1800);map.on('complete',()=>{clearTimeout(timer);resolve()})});
  $('#map-message').hidden=true;
- const g=new mapsApi.Geocoder({city:'上海市'});
- // Sequential queries avoid bursting upstream service rate limits. Only school addresses, never visitor data.
- const token=++generation;
- for(const s of pack)for(const c of s.campuses){
-  if(generation!==token)return;
-  if(c.position?.coordinate==='gcj02'){addMark(s,c,c.position.value);continue}
-  const all=await callGeocoder(g,c.address);
-  const o=all.find(x=>precise(c,x));if(o)addMark(s,c,o.location);
-  if((marks.size&&marks.size%4===0)||marks.size===1){fitDone=false;draw(pack.filter(matches))}
-  await new Promise(resolve=>setTimeout(resolve,140));
- }
- loaded=true;fitDone=false;draw(pack.filter(matches));
+ geocoder=new mapsApi.Geocoder({city:'上海市'});
+ renderList();
 }
 listOptions();writeSources();
-nodes.q.addEventListener('input',()=>{fitDone=false;renderList()});
-for(const n of [nodes.district,nodes.stage,nodes.year,$('#ownership')])n.addEventListener('change',()=>{fitDone=false;renderList()});
+nodes.q.addEventListener('input',()=>{currentPage=1;fitDone=false;renderList()});
+for(const n of [nodes.district,nodes.stage,nodes.year,$('#ownership')])n.addEventListener('change',changeFilters);
 window.addEventListener('popstate',route);route();
+const loadedPacks={};
+fetch(new URL('./data/expansion/policy-sources.json',import.meta.url)).then(res=>res.ok?res.json():null).then(policy=>{
+ if(!policy)return;
+ const checked=list=>Array.isArray(list)?list.filter(x=>hrefOk(x?.url)&&typeof x.title==='string'):[];
+ for(const section of policy.districts||[]){
+  const id=districtKey(section.district), sources=checked(section.sources);
+  if(id&&sources.length)policyDirs.set(id,sources);
+  const preschool=checked(section.kindergartenSources);
+  if(id&&preschool.length)preschoolDirs.set(id,preschool);
+ }
+ const city=checked(policy.city);
+ if(city.length)append($('#other-sources'),el('h3','市级政策入口'),append(el('ul'),...city.map(src=>append(el('li'),citation(src)))));
+ renderCoverage();
+}).catch(()=>{});
+
+const initialLink=location.search;
+Promise.all(Object.keys(stages).map(async stage=>{
+ try{
+  const res=await fetch(new URL('./data/expansion/'+stage+'.json',import.meta.url));
+  if(!res.ok)throw Error('missing stage data');
+  const object=await res.json();
+  if(!Array.isArray(object?.rows)||!Array.isArray(object?.coverage))throw Error('bad stage data schema');
+  loadedPacks[stage]=object;
+ }catch{missingPacks.push(stage)}
+})).then(()=>{
+ catalog=buildCatalog(schools,Object.fromEntries(Object.keys(stages).map(k=>[k,loadedPacks[k]])));
+ pack=catalog.rows;packState='done';
+ if(location.search===initialLink&&new URLSearchParams(location.search).has('school'))route();else{renderList();renderCoverage()}
+});
 loadMaps().catch(()=>{
  $('#map').hidden=true;$('#map-message').hidden=false;
  $('#map-title').textContent='暂时无法加载高德地图';
