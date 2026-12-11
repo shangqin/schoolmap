@@ -1,3 +1,4 @@
+import {fiveYearEntries,pudongFiveYearSource,withVerifiedAdditions} from './data/verified-school-additions.js';
 import {schools,sources} from './data/xuhui-2026-junior.js';
 import mapConfig from './map-config.js';
 import {districts,districtLabels,stages,districtKey,hrefOk,buildCatalog} from './catalog.js';
@@ -198,6 +199,14 @@ function renderAdmissions(parent,s){
   else append(box,el('p',admissionsStatus==='loading'?'正在加载补充资料。':'本站未核实逐校对口范围。'));
   if(!a?.catchment.length&&policyDirs.has(s.district)){
    append(box,append(el('ul'),...policyDirs.get(s.district).map(src=>append(el('li'),citation(src)))));
+  }
+  const five=fiveYearEntries(s);
+  if(five.length){
+   const notes=append(el('div',undefined,'admissions-entry'),el('strong','浦东 2026 · 五年内只安排一次同校对口入学','key-term'),
+    el('p','一个门牌号按一居住户计算；同一居住户多孩除外。以下只列公示覆盖的校区／学段，不是对口地址清单。'),
+    append(el('ul'),...five.map(r=>el('li',(r.campus||'官方未单列校区')+' · '+r.locality+' · '+r.starts+' 年开始实施'))),
+    citation({url:pudongFiveYearSource,title:'浦东新区 2026 年校区名单',year:2026}));
+   append(box,notes);
   }
   append(box,append(el('p',undefined,'policy-caveat'),el('strong','对口不等于保证录取。','key-term'),document.createTextNode(' 须核对当年原表、地址范围及资格条件。')));
   append(parent,box);
@@ -407,7 +416,7 @@ fetch(new URL('./data/government-seats-2026.json?v=20261211-seats',import.meta.u
 fetch(new URL('./data/admissions-2026.json?v=20261211-admissions',import.meta.url)).then(r=>{
  if(!r.ok)throw Error('missing admissions data');return r.json();
 }).then(data=>{
- admissions=makeAdmissions(data);admissionsStatus='ready';
+ admissions=makeAdmissions(withVerifiedAdditions(data));admissionsStatus='ready';
 }).catch(()=>{admissionsStatus='error'}).finally(()=>{renderList();renderCoverage();if(current)renderDetail(current,activeCampus)});
 
 fetch(new URL('./data/expansion/policy-sources.json',import.meta.url)).then(res=>res.ok?res.json():null).then(policy=>{
