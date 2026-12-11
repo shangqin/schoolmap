@@ -1,3 +1,4 @@
+import {provinceSupplement} from './data/verified-20261211.js';
 import {provinces,metrics,score,pct,officialHref,computed,rankings,rateText} from './logic.js?v=20261211';
 const $=s=>document.querySelector(s);
 const el=(tag,text=null,cl=null)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cl)n.className=cl;return n};
@@ -58,7 +59,7 @@ async function start(){
  opts(uni,[['all','全部高校'],['清华大学','清华大学'],['北京大学','北京大学']]);
  try{
   const r=await fetch(new URL('./data/official.json?v=20261211',import.meta.url));if(!r.ok)throw Error('stats');
-  const x=await r.json();rows=x.stats;institutions=x.universities;sources=x.universitySources;
+  const x=await r.json();rows=[...x.stats,...provinceSupplement].sort((a,b)=>b.year-a.year||a.region.localeCompare(b.region,'zh-CN'));institutions=x.universities;sources=x.universitySources;
   const years=[...new Set(rows.map(x=>x.year))].sort((a,b)=>b-a),allYears=years.map(s=>[s,String(s)]);
   opts(year,[['all','全部年份'],...allYears]);opts(rankYear,allYears.filter(([y])=>rows.some(x=>x.year===y&&x.region!=='全国')));
   const names=[...new Set(['清华大学','北京大学',...institutions.map(r=>r.school)])];

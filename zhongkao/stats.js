@@ -1,3 +1,4 @@
+import {districtContextSupplement} from './data/verified-20261211.js';
 import {computed,officialHref,rankings,rateText,score} from '../gaokao/logic.js?v=20261211';
 const districts='黄浦区 徐汇区 长宁区 静安区 普陀区 虹口区 杨浦区 闵行区 宝山区 嘉定区 浦东新区 金山区 松江区 青浦区 奉贤区 崇明区'.split(' ');
 const $=s=>document.querySelector(s);
@@ -34,7 +35,7 @@ function rank(){
 for(const n of [region,year])n.addEventListener('change',stats);for(const n of [rankYear,rankDen])n.addEventListener('change',rank);
 opts(region,[['全市','上海全市'],['all','全市与各区'],...districts.map(x=>[x,x])]);opts(year,[['all','全部年份']]);
 fetch(new URL('./data/official.json?v=20261211',import.meta.url)).then(r=>{if(!r.ok)throw Error('data');return r.json();}).then(x=>{
- rows=x;const years=[...new Set(rows.map(r=>r.year))].sort((a,b)=>b-a),optsYears=years.map(x=>[x,String(x)]);
+ rows=[...x,...districtContextSupplement].sort((a,b)=>b.year-a.year);const years=[...new Set(rows.map(r=>r.year))].sort((a,b)=>b-a),optsYears=years.map(x=>[x,String(x)]);
  opts(year,[['all','全部年份'],...optsYears]);opts(rankYear,optsYears);
  const p=new URLSearchParams(location.search);if([...region.options].some(o=>o.value===p.get('region')))region.value=p.get('region');
  stats();rank();

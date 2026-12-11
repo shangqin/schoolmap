@@ -1,3 +1,4 @@
+import {mergeKindergartens} from './data/verified-20261211.js';
 import {districts,stages,ownerships,scopeStages,districtLabel,safeURL,selectSchools,key,mapURL} from './catalog.js?v=20261211-nanjing';
 const $=s=>document.querySelector(s);
 function el(tag,text=null,cls=null){const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n}
@@ -63,7 +64,7 @@ async function schools(){
  for(const n of [district,stage,owner,scope])n.addEventListener('change',changed);
  q.addEventListener('input',changed);
  try{
-  rows=await data('schools.json');if(!Array.isArray(rows))throw Error('school data');
+  const baseline=await data('schools.json');if(!Array.isArray(baseline))throw Error('school data');rows=mergeKindergartens(baseline);
   ready=true;const params=new URLSearchParams(location.search);
   if(districts[params.get('district')])district.value=params.get('district');
   if(stages[params.get('stage')])stage.value=params.get('stage');

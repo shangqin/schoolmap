@@ -1,4 +1,4 @@
-import {fiveYearEntries,pudongFiveYearSource,withVerifiedAdditions} from './data/verified-school-additions.js';
+import {fiveYearEntries,pudongFiveYearSource,withVerifiedAdditions} from './data/verified-school-additions.js?v=20261211-tuition';
 import {schools,sources} from './data/xuhui-2026-junior.js';
 import mapConfig from './map-config.js';
 import {districts,districtLabels,stages,districtKey,hrefOk,buildCatalog} from './catalog.js';
@@ -215,6 +215,7 @@ function renderAdmissions(parent,s){
  for(const x of a?.fees||[]){
   append(fee,append(el('div',undefined,'admissions-entry'),el('strong',x.year+' 年公示'),append(el('ul'),...x.items.map(y=>append(el('li',undefined,'fee-line'),document.createTextNode(y.label+'：'),el('strong',y.value,'key-term fee-value')))),...(x.note?[el('p',x.note)]:[]),citation({url:x.source,title:'收费或招生公示原文',year:x.year})));
  }
+ if(s.district==='pudong'&&s.ownership==='private'&&a?.fees.length)append(fee,el('p','核准学费与政府购买学位后的家庭实付不同。实际缴费以当年、对应招生类别的学校公示为准。','policy-caveat'));
  const rules=admissions.rules.filter(r=>r.stages.includes(s.stage)&&(!r.ownership||r.ownership===s.ownership));
  if(!a?.fees.length&&!rules.some(r=>r.substitutes))append(fee,el('p',admissionsStatus==='loading'?'正在加载收费资料。':'本站未核实该校收费金额，不代表免费。'));
  for(const r of rules)append(fee,append(el('div',undefined,'admissions-entry'),el('strong',r.title),el('p',r.text),citation({url:r.source,title:'收费政策原文'})));

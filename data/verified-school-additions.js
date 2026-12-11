@@ -221,6 +221,44 @@ const ynFee={year:2026,source:'https://ynzx.xhedu.sh.cn/site/site1/detail/11ca_1
     {label:'课外教育活动、校服、餐费',value:'自愿；学校制定，具体以当期明白交费卡为准'}
   ]
 };
+const pudongFeeApprovals=[
+ [
+  "primary",
+  "上海浦东新区民办向未来外国语小学",
+  "18,700",
+  "https://www.pudong.gov.cn/zwgk/zwgk_zfxxgkml_atc_pf/2026/184/357680.html"
+ ],
+ [
+  "junior",
+  "上海浦东新区民办进德外国语中学",
+  "27,000",
+  "https://www.pudong.gov.cn/zwgk/14486.gkml_ywl_jggl_jgspxx/2026/184/357676.html"
+ ],
+ [
+  "junior",
+  "上海浦东新区民办远翔实验学校",
+  "27,000",
+  "https://www.pudong.gov.cn/zwgk/zwgk_zfxxgkml_atc_pf/2026/184/357637.html"
+ ],
+ [
+  "junior",
+  "上海民办华曜浦东实验学校",
+  "40,500",
+  "https://www.pudong.gov.cn/zwgk/14486.gkml_ywl_jggl_jgspxx/2026/184/357674.html"
+ ],
+ [
+  "primary",
+  "上海市民办尚德实验学校",
+  "43,000",
+  "https://www.pudong.gov.cn/zwgk/zwgk_zfxxgkml_atc_pf/2026/184/357639.html"
+ ],
+ [
+  "junior",
+  "上海市民办尚德实验学校",
+  "45,000",
+  "https://www.pudong.gov.cn/zwgk/zwgk_zfxxgkml_atc_pf/2026/184/357639.html"
+ ]
+];
 export function withVerifiedAdditions(data){
   const schools={...data.schools};
   for(const [key,profile] of Object.entries(additions)){
@@ -229,5 +267,13 @@ export function withVerifiedAdditions(data){
   }
   const yn=schools["xuhui/junior/yuannan"];
   if(!yn.fees?.some(x=>x.source===ynFee.source))schools["xuhui/junior/yuannan"]={...yn,fees:[...(yn.fees||[]),ynFee]};
+  for(const [stage,name,value,source] of pudongFeeApprovals){
+    const key='pudong/'+stage+'/listed-'+name;
+    const old=schools[key]||{};
+    const approval={year:2026,source,
+      note:'自 2026 年 9 月起，新生按核准新标准、老生按原办法。此处是核准标准，不是政府购买学位后的家庭实付；请以对应招生类别和学校公示为准。',
+      items:[{label:'新生核准学费（'+(stage==='primary'?'小学':'初中')+'）',value:value+' 元／生·学期'}]};
+    if(!old.fees?.some(x=>x.source===source&&x.year===2026))schools[key]={...old,fees:[...(old.fees||[]),approval]};
+  }
   return {...data,schools};
 }
