@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高德单校验证 · Schoolmap</title><link rel="stylesheet" href="./pilot.css">
+<main><a href="../">← 返回 Schoolmap</a><h1>园南中学 · 高德单校验证</h1><p>上海市徐汇区百色路 231 号（总校）。<a href="https://ynzx.xhedu.sh.cn/site/site1/detail/11_3f6e2a16-1772-4e19-a369-3f044e13f3b2.html">校方地址来源</a></p>
+<p>不会启用正式页面。仅输入网页 Key 与专用 Worker 地址，<strong>不要输入安全密钥</strong>。</p>
+<form id="test"><label>Schoolmap 网页 Key<input id="key" required autocomplete="off" placeholder="Web 端（JS API）Key"></label>
+<label>Cloudflare Worker HTTPS 地址<input id="worker" type="url" required autocomplete="off" placeholder="https://schoolmap-amap-pilot.…workers.dev"></label>
+<button>验证底图与校址</button></form><p id="sdk" role="status">底图：待验证</p><p id="pin" role="status">校址：待验证</p>
+<div id="map" aria-label="园南中学测试地图"></div><p>验收时请看地图是否真的显示道路和建筑，以及标记是否指向百色路 231 号。</p></main>
+<script type="module" src="./pilot.js"></script></html>

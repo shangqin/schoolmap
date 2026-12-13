@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {handle,resolveCampus} from './worker.mjs';
+const site='https://shangqin.github.io';
+const url='https://schoolmap-amap-pilot.test.workers.dev/_AMapService/v3/geocode/geo',req=(u=url,origin=site)=>new Request(u,{headers:{Origin:origin}});
+const env={SCHOOLMAP_AMAP_WEB_KEY:'testingKey123',SCHOOLMAP_AMAP_SECURITY_CODE:'mockSecret123'};
+const campus={city:[],province:'上海市',district:'徐汇区',formatted_address:'上海市徐汇区百色路231号',location:'121.442,31.153',level:'门牌号'};
+assert.equal((await handle(req(url,'https://example.org'),env)).status,403);
+assert.equal((await handle(req(url+'?address=other'),env)).status,400);
+assert.equal((await handle(req(),{})).status,503);
+assert.equal((await handle(req(),env,async()=>{throw new DOMException('test','TimeoutError')})).status,502);
+assert.equal(resolveCampus({status:'1',geocodes:[{...campus,district:'黄浦区'}]}),null);
+assert.equal(resolveCampus({status:'1',geocodes:[{...campus,level:'道路'}]}),null);
+const response=await handle(req(),env,async upstream=>{
+ assert.equal(upstream.origin,'https://restapi.amap.com');
+ assert.equal(upstream.searchParams.get('address'),'上海市徐汇区百色路231号');
+ assert.equal(upstream.searchParams.get('jscode'),env.SCHOOLMAP_AMAP_SECURITY_CODE);
+ return Response.json({status:'1',geocodes:[campus]});
+});
+assert.equal(response.status,200);
+const body=await response.text();assert.ok(!body.includes(env.SCHOOLMAP_AMAP_SECURITY_CODE));assert.deepEqual(JSON.parse(body).coords,[121.442,31.153]);
+console.log('Pass: origin, fixed campus, missing config, timeout, exact geocode, no secret exposure');
