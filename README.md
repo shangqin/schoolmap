@@ -9,6 +9,7 @@
 使用 Node 运行 `npm test`。启动 `python3 -m http.server 8000`，通过 localhost 访问；不要直接打开 file URL。
 
 ## 高德地图
+本仓库提供可部署的[独立 Schoolmap 代理](./deploy/amap-proxy/README.md)。代理只能部署在另一个可运行服务的 HTTPS 主机上，不由 GitHub Pages 执行。默认的公开站点不带密钥。
 未配置时地图区域会明确显示待启用；学校筛选、永久链接、详情和每个校址的[官方高德查询链接](https://lbs.amap.com/api/uri-api/guide/search/search)不受影响。不会将示例位置当作学校地理坐标。
 1. 在高德开放平台创建 Web（JS API）应用。允许实际部署站点的域名，并按限制及配额配置。
 2. [按高德文档配置 HTTPS 代理](https://lbs.gaode.com/api/javascript-api-v2/guide/abc/jscode)。安全密钥仅存代理服务器环境中。代理不得成为通用反向代理；应按官方规则限制上游域名和路径，并用部署站点、速率和配额做额外限制。不得在 GitHub Pages 源码、构建产物、Issue 或 PR 中提交安全密钥。

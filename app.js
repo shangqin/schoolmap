@@ -82,7 +82,7 @@ function mapLink(c){const q=new URLSearchParams({keyword:c.address,city:'310000'
 function writeSources(){const list=$('#source-links');for(const [id,s] of Object.entries(sources))append(list,append(el('li'),ref(id),el('span',s.date?' · '+s.date:'')));append(list,el('li','本页数据核对日期：2026-12-10；本节徐汇初中专题文件年份：2026。'))}
 let current=null,activeCampus=null, map=null,mapsApi=null,fitDone=false;
 const marks=new Map(),points=new Map(),attempted=new Set();
-let geocoder=null, pending=[], geocoding=false;
+let geocoder=null, pending=[], geocoding=false, geocodeFailed=false;
 const kind=()=>document.querySelector('input[name=kind]:checked').value;
 const normalized=s=>String(s??'').trim().normalize('NFKC').toLowerCase();
 function matches(s){
@@ -335,7 +335,7 @@ function draw(visible){
  if(ons.length&&!fitDone){map.setFitView(ons,false,[35,35,35,35],15);fitDone=true}
  if(current){const c=activeCampus&&points.get(schoolKey(current)+'/'+activeCampus);if(c)map.setCenter(c)}
  const selectedCount=visible.reduce((a,s)=>a+s.campuses.length,0);
- $('#map-status').textContent='本页显示 '+ons.length+' / '+selectedCount+' 个校址。点位来自高德地址解析；未匹配到具体门牌的校址只留在列表，不代表学区边界。';
+ $('#map-status').textContent='本页显示 '+ons.length+' / '+selectedCount+' 个校址。点位来自高德地址解析；未匹配到具体门牌的校址只留在列表，不代表学区边界。'+(geocodeFailed?' 部分地址暂时无法解析，仍可在学校详情中打开高德。':'');
 }
 const lowNumber=t=>normalized(t).match(/\d+\s*(?:弄|号|村)/g)||[];
 function precise(c,o){
@@ -362,7 +362,8 @@ async function queueVisible(visible){
   }
   const completeAddress=[(!districts[s.district]||c.address.includes(s.districtName))?'':s.districtName,c.address].filter(Boolean).join('');
   const all=await callGeocoder(geocoder,completeAddress);
-  const o=all.find(x=>precise(c,{...x,schoolDistrict:s.districtName}));if(o)addMark(s,c,o.location);
+  if(all===null)geocodeFailed=true;
+  const o=all?.find(x=>precise(c,{...x,schoolDistrict:s.districtName}));if(o)addMark(s,c,o.location);
   if(o)fitDone=false;
   draw(pack.filter(matches).slice((currentPage-1)*perPage,currentPage*perPage));
   await new Promise(resolve=>setTimeout(resolve,140));
@@ -371,8 +372,8 @@ async function queueVisible(visible){
 }
 function callGeocoder(g,address){
  return new Promise(resolve=>{
-  const timeout=setTimeout(()=>resolve([]),6000);
-  g.getLocation(address,(status,result)=>{clearTimeout(timeout);resolve(status==='complete'&&Array.isArray(result?.geocodes)?result.geocodes:[])});
+  const timeout=setTimeout(()=>resolve(null),6000);
+  g.getLocation(address,(status,result)=>{clearTimeout(timeout);resolve(status==='complete'&&Array.isArray(result?.geocodes)?result.geocodes:status==='no_data'?[]:null)});
  });
 }
 function addMark(s,c,p){
@@ -398,7 +399,7 @@ async function loadMaps(){
  if(!mapsApi?.Map||!mapsApi?.Geocoder)throw Error('AMap API unavailable');
  $('#map').hidden=false;
  map=new mapsApi.Map('map',{zoom:12,center:[121.4375,31.174],viewMode:'2D'});
- await new Promise(resolve=>{const timer=setTimeout(resolve,1800);map.on('complete',()=>{clearTimeout(timer);resolve()})});
+ await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('AMap basemap timeout')),10000);map.on('complete',()=>{clearTimeout(timer);resolve()})});
  $('#map-message').hidden=true;
  geocoder=new mapsApi.Geocoder({city:'上海市'});
  renderList();
@@ -449,6 +450,7 @@ Promise.all(Object.keys(stages).map(async stage=>{
  if(location.search===initialLink&&new URLSearchParams(location.search).has('school'))route();else{renderList();renderCoverage()}
 });
 loadMaps().catch(()=>{
+ map?.destroy?.();map=null;mapsApi=null;geocoder=null;
  $('#map').hidden=true;$('#map-message').hidden=false;
  $('#map-title').textContent='暂时无法加载高德地图';
  $('#map-help').textContent='请稍后再试。学校列表、筛选、资料原文和高德跳转仍然可用。';
