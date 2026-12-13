@@ -1,6 +1,6 @@
 import {fiveYearEntries,pudongFiveYearSource,withVerifiedAdditions} from './data/verified-school-additions.js?v=20261211-tuition';
 import {schools,sources} from './data/xuhui-2026-junior.js';
-import mapConfig from './map-config.js';
+import {openAmap,geocode} from './amap-client.js';
 import {districts,districtLabels,stages,districtKey,hrefOk,buildCatalog} from './catalog.js';
 import {recordKey,makeAdmissions,catchmentMatches} from './admissions.js?v=20261211-admissions';
 import {resolveStructure} from './structure.js?v=20261211-admissions';
@@ -361,7 +361,7 @@ async function queueVisible(visible){
    addMark(s,c,c.position.value);fitDone=false;draw(pack.filter(matches).slice((currentPage-1)*perPage,currentPage*perPage));continue
   }
   const completeAddress=[(!districts[s.district]||c.address.includes(s.districtName))?'':s.districtName,c.address].filter(Boolean).join('');
-  const all=await callGeocoder(geocoder,completeAddress);
+  const all=await geocode(geocoder,completeAddress);
   if(all===null)geocodeFailed=true;
   const o=all?.find(x=>precise(c,{...x,schoolDistrict:s.districtName}));if(o)addMark(s,c,o.location);
   if(o)fitDone=false;
@@ -370,38 +370,15 @@ async function queueVisible(visible){
  }
  }finally{geocoding=false}
 }
-function callGeocoder(g,address){
- return new Promise(resolve=>{
-  const timeout=setTimeout(()=>resolve(null),6000);
-  g.getLocation(address,(status,result)=>{clearTimeout(timeout);resolve(status==='complete'&&Array.isArray(result?.geocodes)?result.geocodes:status==='no_data'?[]:null)});
- });
-}
 function addMark(s,c,p){
  const marker=new mapsApi.Marker({position:p,title:s.name+' · '+c.name,content:pinFor(s),anchor:'center'});
  marker.on('click',()=>select(s,c.id,true));marks.set(schoolKey(s)+'/'+c.id,{marker,school:s});points.set(schoolKey(s)+'/'+c.id,p);
 }
 async function loadMaps(){
- const {webKey,serviceHost}=mapConfig;
- if(!webKey||!serviceHost)return;
- const u=new URL(serviceHost);
- if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||!u.pathname.endsWith('/_AMapService'))throw Error('Invalid AMap security proxy');
- window._AMapSecurityConfig={serviceHost:u.href};
- $('#map-title').textContent='正在连接高德地图…';
- await new Promise((resolve,reject)=>{
-  const callback='schoolMapAmapReady';const script=document.createElement('script');
-  const timeout=setTimeout(()=>reject(Error('AMap timeout')),12000);
-  window[callback]=()=>{clearTimeout(timeout);delete window[callback];resolve()};
-  script.onerror=()=>{clearTimeout(timeout);reject(Error('AMap load failed'))};
-  const query=new URLSearchParams({v:'2.0',key:webKey,callback,plugin:'AMap.Geocoder'});
-  script.src='https://webapi.amap.com/maps?'+query;document.head.append(script);
- });
- mapsApi=window.AMap;
- if(!mapsApi?.Map||!mapsApi?.Geocoder)throw Error('AMap API unavailable');
- $('#map').hidden=false;
- map=new mapsApi.Map('map',{zoom:12,center:[121.4375,31.174],viewMode:'2D'});
- await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('AMap basemap timeout')),10000);map.on('complete',()=>{clearTimeout(timer);resolve()})});
+ const live=await openAmap($('#map'),{city:'上海市',center:[121.4375,31.174],onLoading:()=>{$('#map-title').textContent='正在连接高德地图…'}});
+ if(!live)return;
+ ({api:mapsApi,map,geocoder}=live);
  $('#map-message').hidden=true;
- geocoder=new mapsApi.Geocoder({city:'上海市'});
  renderList();
 }
 listOptions();writeSources();

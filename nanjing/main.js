@@ -1,3 +1,4 @@
+import {attachNanjingMap} from './map.js';
 import {mergeKindergartens} from './data/verified-20261211.js';
 import {districts,stages,ownerships,scopeStages,districtLabel,safeURL,selectSchools,key,mapURL} from './catalog.js?v=20261211-nanjing';
 const $=s=>document.querySelector(s);
@@ -15,6 +16,7 @@ async function schools(){
  const q=$('#q'), district=$('#district'), stage=$('#stage'), owner=$('#ownership'), scope=$('#scope'), status=$('#status'), list=$('#results'), detail=$('#detail'), pages=$('#pager');
  opts(district,[['all','全市'],...districtOptions]);opts(stage,[['all','全部学段'],...Object.entries(stages)]);opts(owner,[['all','不限'],...Object.entries(ownerships)]);
  let rows=[], page=1, selected=null, ready=false;
+ const mapPanel=attachNanjingMap(s=>{show(s,true);sync(s.id);render()});
  function sync(id){
   const u=new URL(location.href);u.search='';
   for(const [k,v] of Object.entries({q:q.value.trim(),district:district.value,stage:stage.value,ownership:owner.value,scope:scope.checked?'yes':'',school:id||''}))if(v&&v!=='all')u.searchParams.set(k,v);
@@ -45,7 +47,8 @@ async function schools(){
   status.textContent=found.length+' 条学校或校区条目';
   list.replaceChildren();pages.replaceChildren();
   if(!found.length)list.append(el('p',scope.checked&&!q.value.trim()?'输入小区名、路名或门牌后查询。':'没有匹配条目。请切换筛选，或核对区教育局原文；未收录不等于没有。','empty'));
-  for(const s of found.slice((page-1)*20,page*20)){
+  const visible=found.slice((page-1)*20,page*20);mapPanel.setVisible(visible);
+  for(const s of visible){
    const b=add(el('button',null,'school-row'),add(el('span',null,'row-head'),el('span',s.name,'row-name'),el('span',ownerships[s.ownership],'tag '+s.ownership)),el('span',districtLabel(s.district)+' · '+stages[s.stage]+' · '+(s.address||'校址待核'),'row-address'));
    b.type='button';if(s.id===selected?.id)b.setAttribute('aria-current','true');
    b.addEventListener('click',()=>{show(s,true);sync(s.id);render()});list.append(b);

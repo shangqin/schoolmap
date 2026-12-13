@@ -10,7 +10,7 @@
 
 ## 高德地图
 本仓库提供可部署的[独立 Schoolmap 代理](./deploy/amap-proxy/README.md)。代理只能部署在另一个可运行服务的 HTTPS 主机上，不由 GitHub Pages 执行。默认的公开站点不带密钥。
-未配置时地图区域会明确显示待启用；学校筛选、永久链接、详情和每个校址的[官方高德查询链接](https://lbs.amap.com/api/uri-api/guide/search/search)不受影响。不会将示例位置当作学校地理坐标。
+未配置时地图区域会明确显示待启用；学校筛选、永久链接、详情和每个校址的[官方高德查询链接](https://lbs.amap.com/api/uri-api/guide/search/search)不受影响。不会将示例位置当作学校地理坐标。上海和南京学校查询页共用配置；南京仅尝试正式公示的明确校区门牌，不提交招考咨询地址、区位未核记录或无法严格解析的地址。
 1. 在高德开放平台创建 Web（JS API）应用。允许实际部署站点的域名，并按限制及配额配置。
 2. [按高德文档配置 HTTPS 代理](https://lbs.gaode.com/api/javascript-api-v2/guide/abc/jscode)。安全密钥仅存代理服务器环境中。代理不得成为通用反向代理；应按官方规则限制上游域名和路径，并用部署站点、速率和配额做额外限制。不得在 GitHub Pages 源码、构建产物、Issue 或 PR 中提交安全密钥。
 3. 在 `map-config.js` 填写域名受限的公开 `webKey` 与公开 `serviceHost`（例如 `https://maps.example.cn/_AMapService`），两者均不含安全密钥。也可填已经独立核验的每校区高德坐标；设置 `position:{coordinate:'gcj02',value:[lng,lat]}`，同时记录核验来源和日期。
